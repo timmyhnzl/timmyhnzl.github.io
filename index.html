@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEA Web3 Starter Jobs</title>
+<meta name="description" content="Hand-checked entry-level, non-technical Web3 internships and junior roles open to people in Southeast Asia, with plain notes and links to official postings.">
+<meta property="og:title" content="SEA Web3 Starter Jobs">
+<meta property="og:description" content="Hand-checked entry-level, non-technical Web3 internships and junior roles open to people in Southeast Asia, with plain notes and links to official postings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timmyhnzl.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@timmyhnzl">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7a63'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3ESEA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column of role cards, filters under a plain header. Built for phones first. */
+:root {
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --fg: #15211d;
+  --muted: #5b6b65;
+  --line: #d9e2de;
+  --accent: #0b7a63;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefe9;
+  --warn: #9a4a12;
+  --warn-soft: #f7e6d8;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1412; --surface: #151d1a; --fg: #e4ece8; --muted: #95a59f; --line: #26322e;
+    --accent: #43c2a2; --accent-ink: #06231c; --accent-soft: #163a31; --warn: #f0a66d; --warn-soft: #3a2414;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+}
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: grid; gap: 20px;
+}
+header { display: grid; gap: 10px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--accent);
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 6vw, 36px);
+  line-height: 1.1; margin: 0; text-wrap: balance;
+}
+.lede { margin: 0; color: var(--muted); max-width: 60ch; }
+.lede a { color: var(--accent); }
+.meta-line {
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 6px 14px;
+}
+.notice {
+  background: var(--warn-soft); color: var(--fg); border-radius: 10px;
+  padding: 12px 14px; font-size: 14px;
+}
+.notice strong { color: var(--warn); }
+.filters { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 13px var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip:focus-visible, .toggle input:focus-visible, .apply:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.list { display: grid; gap: 12px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; display: grid; gap: 10px; min-width: 0;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.company { font-weight: 600; font-size: 13px; color: var(--muted); }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em;
+  border-radius: 6px; padding: 2px 8px; background: var(--accent-soft); color: var(--fg);
+}
+.pill.stretch { background: var(--warn-soft); color: var(--warn); }
+.card h2 {
+  font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 1.25;
+  margin: 0; text-wrap: balance;
+}
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; min-width: 0; }
+.note { margin: 0; font-size: 14px; border-left: 2px solid var(--accent); padding-left: 10px; }
+.note b { font-weight: 600; }
+.apply {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent); color: var(--accent-ink); text-decoration: none;
+  font-weight: 600; font-size: 14px; border-radius: 8px; padding: 8px 14px;
+}
+.empty { color: var(--muted); text-align: center; padding: 24px 0; }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer p { margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .chip { transition: background 0.15s, color 0.15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Entry-level · Non-technical · Open to Southeast Asia</div>
+    <h1>SEA Web3 Starter Jobs</h1>
+    <p class="lede">Internships and junior Web3 roles I'm looking at as an Indonesian student in Taiwan trying to land my first Web3 job. Every role links to the official posting, and the notes say what each one actually asks for. By Timmy, <a href="https://x.com/timmyhnzl" target="_blank" rel="noopener">@timmyhnzl</a>.</p>
+    <div class="meta-line"><span>Last checked: 29 Nov 2026</span><span>Updated weekly</span></div>
+  </header>
+
+  <div class="notice"><strong>Before you apply:</strong> always apply on the company's own site. Real companies never ask you to pay to apply, and never ask for your wallet or seed phrase.</div>
+
+  <section class="filters" aria-label="Filter roles">
+    <div class="chips" id="trackChips" role="group" aria-label="Role type"></div>
+    <label class="toggle"><input type="checkbox" id="noMandarin"> Hide roles that require Mandarin</label>
+    <div class="count" id="count" aria-live="polite"></div>
+  </section>
+
+  <section class="list" id="list" aria-label="Roles"></section>
+
+  <footer>
+    <p>Most open internships for non-technical roles in Asia right now come from Binance's Accelerator Program, which is why it shows up a lot here. More companies get added as they open roles.</p>
+    <p>"Stretch" means the posting asks for experience or a portfolio most beginners won't have yet. Still worth a look if you're close.</p>
+  </footer>
+</div>
+
+<script>
+const ROLES = [
+  {
+    company: "Binance", title: "Accelerator Program: Global Campaign (Marketing)", track: "Growth & Marketing",
+    where: "Remote · South East Asia / Dubai",
+    commitment: "Fixed-term program (length not stated)",
+    who: "Current university students and recent grads",
+    lang: "English required; other languages a plus", mandarin: false, stretch: false,
+    note: "Tracks campaign numbers, helps with weekly reports and campaign briefs. Needs Excel or Google Sheets; crypto knowledge is a plus, not required.",
+    url: "https://jobs.lever.co/binance/3da0754f-7a83-4271-a8e1-26c9b80cf769"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Creative Social Media & Meme", track: "Content",
+    where: "Remote · lists Jakarta, Taipei, Ho Chi Minh City and more",
+    commitment: "3 to 6 months (program length)",
+    who: "Current students and recent grads",
+    lang: "English; other languages a plus", mandarin: false, stretch: false,
+    note: "One of the few postings that names Jakarta. Hiring 2 people. They want crypto-native humour and trend-spotting.",
+    url: "https://jobs.lever.co/binance/22f3f712-0d63-4a02-a9f3-9e7049f7e35b"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Social Media", track: "Content",
+    where: "Remote · Taipei",
+    commitment: "3 to 6 months (program length)",
+    who: "Current students and recent grads",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Daily posts on X, Instagram and TikTok, plus replying to the community. Good fit if you already post about crypto.",
+    url: "https://jobs.lever.co/binance/060f9881-501e-4380-b4ec-310599ad467e"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: VIP Middle Office", track: "Community",
+    where: "Remote · Hong Kong / Asia",
+    commitment: "5 days a week, at least 6 months",
+    who: "Current students and recent grads",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Runs VIP community groups and a Telegram channel. Asks for community or content ops experience and AI tool skills.",
+    url: "https://jobs.lever.co/binance/9203cf32-910c-4431-be2d-78ecd5b40222"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: User Growth Operations", track: "Growth & Marketing",
+    where: "Remote · Hong Kong, Taipei / Asia",
+    commitment: "3 to 6 months (program length)",
+    who: "Currently pursuing a bachelor's or master's, any major",
+    lang: "English required; other languages a plus", mandarin: false, stretch: false,
+    note: "Campaign setup and reporting. Excel or Google Sheets skills help a lot; SQL is a bonus, not required.",
+    url: "https://jobs.lever.co/binance/3d9efc42-b297-4707-8e00-4c665411a47a"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Growth Operations (BigPay)", track: "Growth & Marketing",
+    where: "Remote-first · Hong Kong, Malaysia, Singapore, Taiwan",
+    commitment: "At least 4 days a week, at least 6 months",
+    who: "Final-year students or fresh grads (business, marketing, finance, economics)",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Mix of campaigns and educational content like blog posts and tutorials. Lists using AI tools as a nice-to-have.",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5033076101"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Lifecycle Operations", track: "Growth & Marketing",
+    where: "Remote · Hong Kong, Taipei",
+    commitment: "Full-time, 6 months",
+    who: "Current students and recent grads",
+    lang: "Not specified (English working language)", mandarin: false, stretch: false,
+    note: "Email and app push campaigns to keep users active. Interest in CRM is enough; experience not required.",
+    url: "https://jobs.lever.co/binance/43baf1b2-998b-4c19-979f-0fc80031c5ac"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Marketing BD Operations", track: "BD & Partnerships",
+    where: "Remote · Asia / Global",
+    commitment: "3 to 6 months (program length)",
+    who: "Current students and recent grads; bachelor's in business, marketing or similar",
+    lang: "Not specified (English working language)", mandarin: false, stretch: false,
+    note: "Works with partner projects on joint marketing campaigns. Good for business students who like relationship work.",
+    url: "https://jobs.lever.co/binance/11876cc2-ff4f-44b5-be91-261b6534e55c"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Brand Partnerships", track: "BD & Partnerships",
+    where: "Remote · Asia",
+    commitment: "3 to 6 months (program length)",
+    who: "Current students and recent grads",
+    lang: "English and Mandarin required", mandarin: true, stretch: true,
+    note: "Asks for brand, campaign or event experience and working with agencies. Hard as a first role.",
+    url: "https://jobs.lever.co/binance/99255a0c-61d4-4822-9460-6a45ee1836e9"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Web3 Operations", track: "Operations",
+    where: "Remote · Taipei / Dubai",
+    commitment: "Fixed-term program; flexible and extended hours",
+    who: "Current university students and recent grads",
+    lang: "Not specified (English working language)", mandarin: false, stretch: true,
+    note: "Collects community feedback, tracks projects and deadlines. Asks for Web3 wallet know-how and \"mature business experience\".",
+    url: "https://jobs.lever.co/binance/73a6e166-eb27-4079-8780-a9bf2d211121"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: Creative Operations", track: "Operations",
+    where: "Remote · Taipei, Hong Kong / Asia",
+    commitment: "3 to 6 months (program length)",
+    who: "Current students and recent grads",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Project management for the creative team, using Asana and AI to automate busywork. Great if you're very organised.",
+    url: "https://jobs.lever.co/binance/16fefe71-f6b8-4697-85dc-75f55f90036d"
+  },
+  {
+    company: "Binance", title: "Accelerator Program: HR Talent Acquisition", track: "Operations",
+    where: "Remote · Hong Kong / Asia",
+    commitment: "3 to 6 months (program length)",
+    who: "Bachelor's or master's students and recent grads (HR, psychology, business, comms)",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Recruiting support: screening candidates, scheduling interviews, employer branding. A way in through HR.",
+    url: "https://jobs.lever.co/binance/3b91b8f5-e50a-4a41-ac15-3639dc196b6c"
+  },
+  {
+    company: "Bybit", title: "Content Creator & Product Education Intern", track: "Content",
+    where: "Remote · APAC (or Abu Dhabi)",
+    commitment: "At least 3 months",
+    who: "Interns with a crypto content portfolio",
+    lang: "Not specified (English working language)", mandarin: false, stretch: true,
+    note: "Requires published crypto explainers plus on-camera video work. If you already make crypto content, this one's for you.",
+    url: "https://job-boards.eu.greenhouse.io/bybit/jobs/4974804101"
+  },
+  {
+    company: "Bybit", title: "Animator Intern", track: "Content",
+    where: "Remote · APAC (or Abu Dhabi)",
+    commitment: "At least 3 months",
+    who: "Early-career interns with a showreel",
+    lang: "Not specified (English working language)", mandarin: false, stretch: true,
+    note: "Video editing and motion graphics. Requires After Effects, Premiere Pro and a portfolio or showreel.",
+    url: "https://job-boards.eu.greenhouse.io/bybit/jobs/4974752101"
+  }
+];
+
+const TRACKS = ["All", "Community", "Content", "Growth & Marketing", "BD & Partnerships", "Operations"];
+let activeTrack = "All";
+
+const chipsEl = document.getElementById("trackChips");
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+const noMandarinEl = document.getElementById("noMandarin");
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+TRACKS.forEach(t => {
+  const b = el("button", "chip", t);
+  b.type = "button";
+  b.id = "chip-" + t.toLowerCase().replace(/[^a-z]+/g, "-");
+  b.setAttribute("aria-pressed", t === activeTrack ? "true" : "false");
+  b.addEventListener("click", () => { activeTrack = t; render(); });
+  chipsEl.appendChild(b);
+});
+
+function render() {
+  chipsEl.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.textContent === activeTrack ? "true" : "false"));
+  const rows = ROLES.filter(r =>
+    (activeTrack === "All" || r.track === activeTrack) && !(noMandarinEl.checked && r.mandarin)
+  );
+  countEl.textContent = rows.length + (rows.length === 1 ? " role" : " roles") + " shown of " + ROLES.length;
+  listEl.replaceChildren();
+  if (!rows.length) {
+    listEl.appendChild(el("p", "empty", "No roles match these filters yet. Try another type or switch off the Mandarin filter."));
+    return;
+  }
+  rows.forEach(r => {
+    const card = el("article", "card");
+    const top = el("div", "card-top");
+    top.appendChild(el("span", "company", r.company));
+    const pills = el("div", "pills");
+    pills.appendChild(el("span", "pill", r.track));
+    if (r.stretch) pills.appendChild(el("span", "pill stretch", "Stretch"));
+    top.appendChild(pills);
+    card.appendChild(top);
+    card.appendChild(el("h2", null, r.title));
+    const dl = el("dl", "facts");
+    [["Where", r.where], ["Time", r.commitment], ["Who", r.who], ["Language", r.lang]].forEach(([k, v]) => {
+      dl.appendChild(el("dt", null, k));
+      dl.appendChild(el("dd", null, v));
+    });
+    card.appendChild(dl);
+    const note = el("p", "note");
+    note.appendChild(el("b", null, "Note: "));
+    note.appendChild(document.createTextNode(r.note));
+    card.appendChild(note);
+    const a = el("a", "apply", "Apply on official site ↗");
+    a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+    card.appendChild(a);
+    listEl.appendChild(card);
+  });
+}
+
+noMandarinEl.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
