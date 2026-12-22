@@ -29,7 +29,7 @@ input[type=text],textarea{width:100%;min-height:48px;padding:9px 12px;border:2px
 <body>
 <style>
 #top{background:var(--sun);padding-bottom:0}
-.brand{font-size:28px;line-height:1.1;letter-spacing:-.02em}.brand small{display:block;font-size:14px;font-weight:600;letter-spacing:0;margin-top:3px}
+.brand{font-size:28px;line-height:1.1;letter-spacing:-.02em}.brand small{display:block;text-wrap:balance;font-size:14px;font-weight:600;letter-spacing:0;margin-top:3px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;font-weight:800}
 .hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:0 32px;align-items:center}.ht{padding-bottom:20px}@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.ht{padding-bottom:0}}
 .play,.simw{position:relative}#say{position:absolute;z-index:2;left:0;top:0;width:min(56%,270px);min-height:0;padding:12px 15px;border:0;border-radius:18px 18px 4px 18px;background:#fff;color:#35101a;font-size:15px;line-height:1.35;text-align:left;box-shadow:0 5px 0 #35101a2b}
@@ -40,11 +40,11 @@ input[type=text],textarea{width:100%;min-height:48px;padding:9px 12px;border:2px
 .st span{display:block;font-size:13px;font-weight:600;min-height:1.6em}.st svg{display:block;margin:0 auto -2px;height:92px;width:auto}
 </style>
 <header class="band" id="top"><div class="in">
-<div class="bar"><span class="brand">Nabu<small data-id="Teman uang pribadimu">Your personal money buddy</small></span><button id="lang" type="button">Bahasa Indonesia</button></div>
+<div class="bar"><span class="brand">Nabu<small data-id="Temen kamu buat ngatur duit">Your personal money buddy</small></span><button id="lang" type="button">Bahasa Indonesia</button></div>
 <div class="hero"><div class="ht">
-<h1 data-id="Yuk, cari tahu uangmu ke mana dulu!">Let’s find out where your money goes first!</h1>
-<p data-id="Isi empat angka. Kamu akan tahu sedang di langkah mana dan apa yang perlu dilakukan bulan ini.">Start with four numbers. You’ll see which step you’re on and what to do this month.</p>
-<p class="small" data-id="<b>Untuk belajar, bukan nasihat keuangan.</b> Semua keputusan soal uangmu ada di tanganmu, begitu juga risikonya."><b>For learning, not financial advice.</b> You make every decision about your money, and you carry the risk.</p>
+<h1 data-id="Yuk, cari tahu duitmu harus ke mana dulu!">Let’s find out where your money goes first!</h1>
+<p data-id="Isi empat angka aja. Nanti ketahuan kamu lagi di langkah mana dan bulan ini harus ngapain.">Start with four numbers. You’ll see which step you’re on and what to do this month.</p>
+<p class="small" data-id="<b>Untuk belajar, bukan nasihat keuangan.</b> Keputusan tetap di kamu, risikonya juga kamu yang tanggung."><b>For learning, not financial advice.</b> You make every decision about your money, and you carry the risk.</p>
 </div><div>
 <div class="stairs" id="stairs" role="img"></div><div class="play"><button type="button" id="say" hidden aria-live="polite"></button><canvas id="scene" role="img" hidden></canvas></div>
 </div></div></div></header>
@@ -58,19 +58,19 @@ input[type=text],textarea{width:100%;min-height:48px;padding:9px 12px;border:2px
 <main>
 <section class="band" id="rencana"><div class="in plan">
 <form id="form">
-<h2 data-id="Angkamu">Your numbers</h2>
-<p class="small" id="ex" data-id="Ini angka contoh. Ganti dengan angkamu.">These are example numbers. Change them to yours.</p>
-<div class="f"><label for="inc" data-id="Uang masuk per bulan">Money coming in each month</label><div class="rp"><input type="text" inputmode="numeric" id="inc" autocomplete="off"></div></div>
+<h2 data-id="Isi angka kamu">Your numbers</h2>
+<p class="small" id="ex" data-id="Ini cuma contoh. Ganti pakai angka kamu sendiri.">These are example numbers. Change them to yours.</p>
+<div class="f"><label for="inc" data-id="Pemasukan per bulan">Money coming in each month</label><div class="rp"><input type="text" inputmode="numeric" id="inc" autocomplete="off"></div></div>
 <div class="f"><label for="exp" data-id="Pengeluaran per bulan, termasuk cicilan">Spending each month, including instalments</label><div class="rp"><input type="text" inputmode="numeric" id="exp" autocomplete="off"></div></div>
-<div class="f"><label for="sav" data-id="Tabungan yang bisa dipakai kapan saja">Savings you can use any time</label><div class="rp"><input type="text" inputmode="numeric" id="sav" autocomplete="off"></div></div>
-<div class="f"><label for="debt" data-id="Sisa utang berbunga tinggi: pinjol, kartu kredit, paylater">Expensive debt left: online loans, credit cards, paylater</label><div class="rp"><input type="text" inputmode="numeric" id="debt" autocomplete="off"></div></div>
-<label class="ck"><input type="checkbox" id="dep"><span data-id="Penghasilanku tidak tetap, atau ada keluarga yang bergantung padaku">My income goes up and down, or my family depends on me</span></label>
-<p class="small" data-id="Angkamu hanya disimpan di perangkat ini.">Your numbers are saved only on this device.</p>
-<button type="button" id="wipe" data-id="Hapus angkaku">Clear my numbers</button>
+<div class="f"><label for="sav" data-id="Tabungan yang bisa diambil kapan aja">Savings you can use any time</label><div class="rp"><input type="text" inputmode="numeric" id="sav" autocomplete="off"></div></div>
+<div class="f"><label for="debt" data-id="Sisa utang pinjol, kartu kredit, atau paylater">Expensive debt left: online loans, credit cards, paylater</label><div class="rp"><input type="text" inputmode="numeric" id="debt" autocomplete="off"></div></div>
+<label class="ck"><input type="checkbox" id="dep"><span data-id="Penghasilanku nggak tetap, atau ada keluarga yang aku tanggung">My income goes up and down, or my family depends on me</span></label>
+<p class="small" data-id="Angka kamu cuma disimpan di HP atau laptop ini.">Your numbers are saved only on this device.</p>
+<button type="button" id="wipe" data-id="Hapus semua angka">Clear my numbers</button>
 </form>
 <div aria-live="polite">
 <h2 id="rt"></h2><div id="big"></div><p id="why"></p>
-<h3 data-id="Lakukan bulan ini">Do this month</h3><ul id="todo"></ul>
+<h3 data-id="Yang perlu dilakukan bulan ini">Do this month</h3><ul id="todo"></ul>
 <button class="main" type="button" id="copyPlan" data-id="Salin rencana ini">Copy this plan</button>
 </div>
 </div></section>
@@ -86,60 +86,60 @@ nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:var
 </style>
 <section class="band" id="tujuan"><div class="in">
 <div class="plan"><div>
-<h2 data-id="Uangnya untuk apa?">What is the money for?</h2>
-<fieldset class="q"><legend data-id="Tujuanmu">Your goal</legend><div class="op" id="goal"></div><div id="ow" hidden style="margin-top:12px"><label for="other" data-id="Untuk apa?">What is it for?</label><input type="text" id="other" maxlength="60" autocomplete="off"></div></fieldset>
-<div class="f"><label for="target" data-id="Jumlah yang dibutuhkan">How much you need</label><div class="rp"><input type="text" inputmode="numeric" id="target" autocomplete="off"></div></div>
+<h2 data-id="Duitnya buat apa?">What is the money for?</h2>
+<fieldset class="q"><legend data-id="Tujuan kamu">Your goal</legend><div class="op" id="goal"></div><div id="ow" hidden style="margin-top:12px"><label for="other" data-id="Buat apa?">What is it for?</label><input type="text" id="other" maxlength="60" autocomplete="off"></div></fieldset>
+<div class="f"><label for="target" data-id="Butuh berapa?">How much you need</label><div class="rp"><input type="text" inputmode="numeric" id="target" autocomplete="off"></div></div>
 <div class="f"><label for="years" data-id="Berapa tahun lagi? (1 sampai 40)">In how many years? (1 to 40)</label><input type="text" inputmode="numeric" id="years" autocomplete="off"></div>
-<div class="f"><label for="start" data-id="Uang awal">Amount you start with</label><div class="rp"><input type="text" inputmode="numeric" id="start" autocomplete="off"></div></div>
-<div class="f"><label for="monthly" data-id="Tambahan per bulan">Amount you add each month</label><div class="rp"><input type="text" inputmode="numeric" id="monthly" autocomplete="off"></div></div>
+<div class="f"><label for="start" data-id="Duit yang sudah ada">Amount you start with</label><div class="rp"><input type="text" inputmode="numeric" id="start" autocomplete="off"></div></div>
+<div class="f"><label for="monthly" data-id="Mau nambah berapa per bulan?">Amount you add each month</label><div class="rp"><input type="text" inputmode="numeric" id="monthly" autocomplete="off"></div></div>
 </div><div>
-<h2 data-id="Seberapa besar risiko yang sanggup kamu ambil?">How much risk can you take?</h2>
-<fieldset class="q"><legend data-id="Uangmu Rp10 juta turun jadi Rp7 juta dalam sebulan. Apa yang kamu lakukan?">Your Rp10 million falls to Rp7 million in a month. What do you do?</legend><div class="op" id="tol"></div></fieldset>
-<fieldset class="q"><legend data-id="Kalau sebagian uang ini hilang, bagaimana kehidupan sehari-hari?">If part of this money were lost, what would happen to daily life?</legend><div class="op" id="cap"></div></fieldset>
-<div aria-live="polite"><p style="margin:26px 0 0;font-weight:600" data-id="Batas risikomu">Your risk limit</p><div id="lv"></div><p id="lw"></p></div>
+<h2 data-id="Kalau nilainya turun, kamu kuat nggak?">How much risk can you take?</h2>
+<fieldset class="q"><legend data-id="Duitmu Rp10 juta turun jadi Rp7 juta dalam sebulan. Kamu bakal gimana?">Your Rp10 million falls to Rp7 million in a month. What do you do?</legend><div class="op" id="tol"></div></fieldset>
+<fieldset class="q"><legend data-id="Kalau sebagian duit ini hilang, hidup sehari-hari keganggu nggak?">If part of this money were lost, what would happen to daily life?</legend><div class="op" id="cap"></div></fieldset>
+<div aria-live="polite"><p style="margin:26px 0 0;font-weight:600" data-id="Level risiko kamu">Your risk limit</p><div id="lv"></div><p id="lw"></p></div>
 </div></div>
 <div class="sec">
-<h2 data-id="Coba simulasi: uangnya bisa jadi berapa?">Try it: what might the money become?</h2>
-<p data-id="Pilih tempat menaruh uang. Kamu akan lihat penjelasan sederhana dan 600 kemungkinan hasil.">Pick a place to put the money. You’ll see a simple explanation and 600 simulated futures.</p>
+<h2 data-id="Coba simulasi: duitnya bisa jadi berapa?">Try it: what might the money become?</h2>
+<p data-id="Pilih mau taruh duit di mana. Nanti muncul penjelasan singkat dan 600 kemungkinan hasilnya.">Pick a place to put the money. You’ll see a simple explanation and 600 simulated futures.</p>
 <div class="op" id="as"></div>
 <div class="plan"><div id="info"></div><div>
 <div aria-live="polite"><h3 id="st"></h3></div><div class="simw"><canvas id="tow" role="img" hidden></canvas><span id="tl" hidden></span><svg id="sim" role="img"></svg></div>
 <div class="out" id="out"></div>
 <div id="ctl" hidden><label for="yr" id="yl" style="font-weight:600"></label><input type="range" id="yr" min="0" max="100" value="100" step="any"><div class="row"><button type="button" class="main" id="go" data-id="Putar dari awal">Play the years</button><button type="button" id="flat"></button></div><p class="small" id="unit" style="margin-top:12px"></p></div><p id="hit"></p>
-<div class="f"><label for="rate" data-id="Asumsi hasil rata-rata, % per tahun">Assumed average return, % a year</label><input type="text" inputmode="decimal" id="rate" autocomplete="off"></div>
-<p data-id="<b>Pilihannya ada di tanganmu.</b> “Dalam batasmu” artinya layak dipelajari, bukan berarti harus dibeli."><b>The choice is yours.</b> “Within your limit” means it’s reasonable to learn about, not that you should buy it.</p>
-<p class="small" data-id="Ini latihan, bukan ramalan. Hasil rata-rata dan naik turunnya adalah asumsi bulat kami, belum termasuk biaya dan sebagian pajak. Hasil nyata bisa lebih buruk dari skenario buruk.">This is practice, not a prediction. The average returns and ups and downs are our own round assumptions, and they leave out fees and some taxes. Real results can be worse than the bad case.</p>
+<div class="f"><label for="rate" data-id="Perkiraan hasil rata-rata, % per tahun">Assumed average return, % a year</label><input type="text" inputmode="decimal" id="rate" autocomplete="off"></div>
+<p data-id="<b>Yang milih tetap kamu.</b> “Masih di levelmu” artinya boleh dipelajari dulu, bukan berarti harus dibeli."><b>The choice is yours.</b> “Within your limit” means it’s reasonable to learn about, not that you should buy it.</p>
+<p class="small" data-id="Ini cuma latihan, bukan ramalan. Hasil rata-rata dan naik turunnya cuma perkiraan kasar dari kami, belum dipotong biaya dan sebagian pajak. Kenyataannya bisa lebih jelek dari hasil “Buruk”.">This is practice, not a prediction. The average returns and ups and downs are our own round assumptions, and they leave out fees and some taxes. Real results can be worse than the bad case.</p>
 </div></div></div>
-<p data-id="<b>Apakah uang di bank aman?</b> LPS menjamin sampai Rp2 miliar per nasabah per bank, asalkan simpanan tercatat di bank, bunganya tidak melebihi batas LPS, dan kamu tidak merugikan bank. Batas bunganya berubah, jadi cek di <a href='https://lps.go.id'>lps.go.id</a>."><b>Is bank money protected?</b> LPS covers up to Rp2 billion per customer per bank if the deposit is recorded by the bank, the interest is not above the LPS limit, and you haven’t harmed the bank. The limit changes, so check <a href='https://lps.go.id'>lps.go.id</a>.</p>
+<p data-id="<b>Duit di bank aman nggak?</b> LPS menjamin sampai Rp2 miliar per nasabah per bank, asalkan simpanannya tercatat di bank, bunganya nggak lebih dari batas LPS, dan kamu nggak merugikan bank. Batas bunganya bisa berubah, jadi cek di <a href='https://lps.go.id'>lps.go.id</a>."><b>Is bank money protected?</b> LPS covers up to Rp2 billion per customer per bank if the deposit is recorded by the bank, the interest is not above the LPS limit, and you haven’t harmed the bank. The limit changes, so check <a href='https://lps.go.id'>lps.go.id</a>.</p>
 </div></section>
 
 <style>
 #scam{background:var(--deep);color:#fff}#scam .ck{border-bottom:1px solid #ffffff40}#scam .ck input{accent-color:#ffcf3d}#verdict{background:#ffcf3d;color:#35101a;padding:22px;border-radius:12px;align-self:start}#verdict .main{background:#98142a}#verdict input{background:#fff;color:#35101a;border-color:#35101a}#verdict label{font-weight:600;display:block;margin:12px 0 4px}#vt{font-size:27px;font-weight:800;line-height:1.15;margin-bottom:8px}#verdict .btn{border-color:#35101a}
 </style>
 <section class="band" id="scam"><div class="in">
-<h2 data-id="Dapat tawaran? Cek dulu sebelum bayar">Got an offer? Check it before you pay</h2>
-<p data-id="Centang semua yang sesuai dengan pesan, investasi, pinjaman, atau lowongan itu.">Tick everything that’s true about the message, investment, loan or job.</p>
+<h2 data-id="Dapat tawaran? Cek dulu, jangan langsung bayar">Got an offer? Check it before you pay</h2>
+<p data-id="Centang semua yang cocok sama chat, investasi, pinjaman, atau lowongan yang kamu dapat.">Tick everything that’s true about the message, investment, loan or job.</p>
 <div class="plan"><div id="flags"></div>
 <div id="verdict"><div aria-live="polite"><div id="vt"></div><p id="vd"></p></div>
 <label for="co" data-id="Nama perusahaan atau aplikasi">Name of the company or app</label><input type="text" id="co" autocomplete="off">
-<p class="small" style="margin-top:10px" data-id="Tanya OJK, pengawas keuangan resmi: telepon 157 atau WhatsApp 081 157 157 157. Jangan pakai nomor yang diberikan si penawar.">Ask OJK, Indonesia’s financial regulator: call 157, or WhatsApp 081 157 157 157. Type the number yourself; don’t use a number from the offer.</p>
-<div class="row"><button class="main" type="button" id="copyOjk" data-id="Salin pertanyaan untuk OJK">Copy question for OJK</button><a class="btn" href="https://wa.me/6281157157157" data-id="Buka WhatsApp OJK">Open OJK WhatsApp</a><button type="button" id="untick" data-id="Ulangi">Start again</button></div>
+<p class="small" style="margin-top:10px" data-id="Tanya langsung ke OJK, pengawas keuangan resmi: telepon 157 atau WhatsApp 081 157 157 157. Ketik sendiri nomornya, jangan pakai nomor dari yang nawarin.">Ask OJK, Indonesia’s financial regulator: call 157, or WhatsApp 081 157 157 157. Type the number yourself; don’t use a number from the offer.</p>
+<div class="row"><button class="main" type="button" id="copyOjk" data-id="Salin pertanyaan buat OJK">Copy question for OJK</button><a class="btn" href="https://wa.me/6281157157157" data-id="Buka WhatsApp OJK">Open OJK WhatsApp</a><button type="button" id="untick" data-id="Ulang dari awal">Start again</button></div>
 </div></div></div></section>
 
 <style>ol.go{padding:0;margin:20px 0;list-style:none;counter-reset:a;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}@media(max-width:900px){ol.go{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){ol.go{grid-template-columns:minmax(0,1fr)}}ol.go li{counter-increment:a}ol.go li::before{content:counter(a);display:block;font-size:44px;font-weight:800;line-height:1;color:var(--red);margin-bottom:8px}</style>
 <section class="band" id="lapor"><div class="in">
-<h2 data-id="Sudah terlanjur transfer? Bergerak cepat">Already sent money? Move fast</h2>
-<p data-id="Uang hasil penipuan bisa dipindahkan dalam hitungan satu jam. Ini bukan salahmu, dan makin cepat lapor, makin besar peluang uangnya diblokir.">Stolen money can be moved on within an hour. It’s not your fault, and reporting early improves the chance of getting it blocked.</p>
+<h2 data-id="Udah telanjur transfer? Buruan lakukan ini">Already sent money? Move fast</h2>
+<p data-id="Dalam satu jam, duitnya bisa sudah dipindah ke mana-mana. Ini bukan salah kamu. Makin cepat lapor, makin besar peluang duitnya bisa diblokir.">Stolen money can be moved on within an hour. It’s not your fault, and reporting early improves the chance of getting it blocked.</p>
 <ol class="go">
-<li data-id="<h3>Hubungi bank atau e-wallet</h3>Pakai nomor di kartu atau aplikasi resmi. Minta mereka mencoba memblokir transfernya."><h3>Contact your bank or e-wallet</h3>Use the number on your card or in the official app. Ask them to try to block the transfer.</li>
-<li data-id="<h3>Lapor ke IASC</h3>Isi formulir di <a href='https://iasc.ojk.go.id'>iasc.ojk.go.id</a>, pusat anti-penipuan resmi. Butuh bantuan? Telepon OJK di 157."><h3>Report to IASC</h3>Fill in the form at <a href='https://iasc.ojk.go.id'>iasc.ojk.go.id</a>, the official anti-scam centre. Need help? Call OJK on 157.</li>
-<li data-id="<h3>Simpan bukti</h3>Simpan chat, bukti transfer, nomor rekening, dan nomor HP pelaku. Jangan hapus apa pun."><h3>Keep the proof</h3>Save the chat, transfer receipt, account number and phone number. Don’t delete anything.</li>
-<li data-id="<h3>Amankan akun</h3>Ganti PIN dan kata sandi. Abaikan orang yang minta biaya untuk mengembalikan uangmu: itu penipuan kedua."><h3>Lock your accounts</h3>Change your PIN and passwords. Ignore anyone who asks for a fee to get your money back: that’s a second scam.</li>
+<li data-id="<h3>Hubungi bank atau e-wallet</h3>Pakai nomor yang ada di kartu atau aplikasi resminya. Minta tolong transfernya diblokir."><h3>Contact your bank or e-wallet</h3>Use the number on your card or in the official app. Ask them to try to block the transfer.</li>
+<li data-id="<h3>Lapor ke IASC</h3>Isi formulir di <a href='https://iasc.ojk.go.id'>iasc.ojk.go.id</a>, pusat anti-penipuan resmi. Bingung? Telepon OJK di 157."><h3>Report to IASC</h3>Fill in the form at <a href='https://iasc.ojk.go.id'>iasc.ojk.go.id</a>, the official anti-scam centre. Need help? Call OJK on 157.</li>
+<li data-id="<h3>Simpan semua bukti</h3>Simpan chat, bukti transfer, nomor rekening, dan nomor HP pelaku. Jangan ada yang dihapus."><h3>Keep the proof</h3>Save the chat, transfer receipt, account number and phone number. Don’t delete anything.</li>
+<li data-id="<h3>Amankan akun</h3>Ganti PIN dan password. Kalau ada yang minta bayaran buat balikin duitmu, jangan percaya. Itu penipuan lagi."><h3>Lock your accounts</h3>Change your PIN and passwords. Ignore anyone who asks for a fee to get your money back: that’s a second scam.</li>
 </ol></div></section>
 
 </main>
 <footer class="band small"><div class="in">
-<p data-id="Ini alat belajar, bukan nasihat keuangan berizin, dan tidak dikelola oleh OJK, LPS, atau bank mana pun. Halaman ini tidak pernah meminta kamu mengirim uang.">This is a learning tool, not licensed financial advice, and it isn’t run by OJK, LPS or any bank. It never asks you to send money.</p>
+<p data-id="Ini buat belajar, bukan nasihat keuangan berizin, dan bukan punya OJK, LPS, atau bank mana pun. Nabu nggak akan pernah minta kamu kirim uang.">This is a learning tool, not licensed financial advice, and it isn’t run by OJK, LPS or any bank. It never asks you to send money.</p>
 <p data-id="Kontak dan aturan LPS dicek 22 Desember 2026. Sumber: OJK, IASC, Kontan, Bisnis Indonesia.">Contacts and LPS rules checked on 22 December 2026. Sources: OJK, IASC, Kontan, Bisnis Indonesia.</p>
 </div></footer>
 <nav aria-label="Menu"><a href="#rencana" data-id="Rencana">My plan</a><a href="#tujuan" data-id="Tujuan">Goals</a><a href="#scam" data-id="Cek tawaran">Scam check</a><a href="#lapor" data-id="Lapor">Report</a></nav>
@@ -154,26 +154,26 @@ const L=(a,b)=>en?b:a,num=n=>Math.round(n).toLocaleString(en?'en-US':'id-ID'),rp
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tr=[...document.querySelectorAll('[data-id]')];tr.forEach(e=>e.dataset.en=e.innerHTML);
 const F=[
-[1,'Menjanjikan untung pasti, atau untung besar dalam waktu singkat','Promises guaranteed profit, or big profit fast'],
-[1,'Meminta OTP, PIN, atau kata sandi','Asks for an OTP, PIN or password'],
-[1,'Harus bayar dulu untuk mencairkan hadiah, pinjaman, atau dapat kerja','You must pay first to get a prize, loan or job'],
-[1,'Menyuruh memasang file APK atau membuka tautan yang tidak dikenal','Tells you to install an APK file or open an unknown link'],
-[1,'Diminta transfer ke rekening pribadi','Wants a transfer to a personal bank account'],
-[1,'Dapat bonus kalau mengajak orang lain ikut setor uang','Pays bonuses for bringing in people who also deposit'],
-[1,'Izinnya tidak jelas, atau katanya “masih diproses”','Licence is unclear or “still being processed”'],
-[0,'Mendesak: “hari ini saja” atau “jangan bilang siapa-siapa”','Pressure: “today only” or “don’t tell anyone”'],
-[0,'Orang tak dikenal menghubungi duluan, atau mengaku bank, polisi, atau keluarga dengan nomor baru','A stranger contacted you first, or claims to be a bank, police or family on a new number']];
+[1,'Janji pasti untung, atau untung gede dalam waktu singkat','Promises guaranteed profit, or big profit fast'],
+[1,'Minta OTP, PIN, atau password','Asks for an OTP, PIN or password'],
+[1,'Harus bayar dulu biar hadiah atau pinjaman cair, atau biar dapat kerja','You must pay first to get a prize, loan or job'],
+[1,'Nyuruh install file APK atau buka link yang nggak jelas','Tells you to install an APK file or open an unknown link'],
+[1,'Minta transfer ke rekening pribadi','Wants a transfer to a personal bank account'],
+[1,'Dapat bonus kalau ngajak orang lain ikut setor uang','Pays bonuses for bringing in people who also deposit'],
+[1,'Izinnya nggak jelas, atau katanya “masih diproses”','Licence is unclear or “still being processed”'],
+[0,'Bikin buru-buru: “cuma hari ini” atau “jangan bilang siapa-siapa”','Pressure: “today only” or “don’t tell anyone”'],
+[0,'Orang nggak dikenal chat duluan, atau ngaku dari bank, polisi, atau keluarga pakai nomor baru','A stranger contacted you first, or claims to be a bank, police or family on a new number']];
 const figure='<svg viewBox="0 0 70 100" aria-hidden="true"><path d="M27 62 20 98M39 62l9 17-5 19" stroke="#174a86" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M22 34q12-9 23 0l-2 32H23z" fill="#fff"/><path d="M36 30q6 1 9 4l-2 32h-7z" fill="#e5dccb"/><path d="M42 38 57 23" stroke="#a8643c" stroke-width="7" stroke-linecap="round"/><path d="M25 39l-7 18" stroke="#a8643c" stroke-width="7" stroke-linecap="round"/><circle cx="34" cy="18" r="11" fill="#b9744a"/><path d="M22 17Q22 4 35 5q11 1 11 11-10 1-15-4-2 6-9 5z" fill="#35101a"/><circle cx="60" cy="15" r="9" fill="#e89a00"/><circle cx="60" cy="15" r="5.500" fill="#ffe08a"/></svg>';
 function plan(){
  const {inc,exp,sav,debt}=S,left=inc-exp,mult=S.dep?6:3,full=exp*mult,mo=g=>Math.max(1,Math.ceil(g/left));
  const time=n=>n>=24?L(`sekitar ${num(Math.round(n/12))} tahun`,`about ${num(Math.round(n/12))} years`):L(`sekitar ${n} bulan`,`about ${n} month${n>1?'s':''}`);
- if(!inc&&!exp)return{n:0,t:L('Isi angkamu dulu','Fill in your numbers'),big:'',why:L('Perkiraan kasar sudah cukup.','A rough guess is fine.'),todo:[L('Tulis uang masuk dan pengeluaran bulan ini.','Write down this month’s income and spending.')]};
- if(!exp)return{n:0,t:L('Isi pengeluaranmu','Add your spending'),big:'',why:L('Tanpa angka ini, target dana darurat tidak bisa dihitung.','Without it, we can’t work out your emergency target.'),todo:[L('Jumlahkan makan, rumah, transportasi, dan cicilan.','Add up food, housing, transport and instalments.')]};
- if(left<=0)return{n:1,t:L('Langkah 1: seimbangkan dulu','Step 1: balance the month'),big:left<0?L('Kurang ','Short by ')+rp(-left):L('Tidak ada sisa','Nothing left over'),why:L('Setiap bulan belum ada uang tersisa, jadi jangan investasi dulu.','There’s no money left each month, so don’t invest yet.'),todo:[L('Catat semua pengeluaran selama 7 hari. Pilih tiga yang paling mudah dikurangi.','Write down every expense for 7 days. Pick the three easiest to cut.'),L('Kalau cicilan terasa berat, hubungi pemberi pinjaman sebelum jatuh tempo dan minta keringanan.','If instalments are too heavy, contact the lender before the due date and ask for easier terms.'),L('Jangan ambil pinjol baru untuk menutup pinjol lama.','Don’t take a new online loan to pay an old one.')]};
- if(sav<exp){const g=exp-sav;return{n:2,t:L('Langkah 2: cadangan satu bulan','Step 2: one month of backup'),big:L('Kumpulkan ','Save ')+rp(g),why:L(`Targetnya ${rp(exp)}, satu bulan pengeluaran. Kalau menyisihkan semua sisa ${rp(left)} per bulan, perlu ${time(mo(g))}.`,`The target is ${rp(exp)}, one month of spending. Putting aside all ${rp(left)} left each month takes ${time(mo(g))}.`),todo:[L('Pisahkan di rekening lain, supaya tidak terpakai.','Keep it in a separate account so it doesn’t get spent.'),L('Sisihkan di hari gajian, bukan di akhir bulan.','Move it on payday, not at the end of the month.'),debt?L('Tetap bayar cicilan minimum tepat waktu.','Keep paying at least the minimum on your debt, on time.'):L('Pakai hanya untuk keadaan darurat.','Use it only for emergencies.')]}}
- if(debt>0){const x=Math.min(debt,sav-exp),r=debt-x;return{n:3,t:L('Langkah 3: lunasi utang mahal','Step 3: clear expensive debt'),big:L('Lunasi ','Pay off ')+rp(debt),why:(x?L(`Kamu bisa memakai ${rp(x)} dari tabungan dan tetap punya cadangan satu bulan. `,`You could use ${rp(x)} from savings and still keep one month of backup. `):'')+(r?L(`Sisanya ${rp(r)} perlu ${time(mo(r))} dengan ${rp(left)} per bulan, belum termasuk bunga.`,`The remaining ${rp(r)} takes ${time(mo(r))} at ${rp(left)} a month, before interest.`):''),todo:[L('Bayar minimum semua utang, lalu lunasi yang bunganya paling tinggi lebih dulu.','Pay the minimum on every debt, then clear the highest-interest one first.'),L('Tanya apakah ada penalti atau diskon untuk pelunasan lebih awal.','Ask about penalties or discounts for paying early.'),L('Kalau penagih mengancam, simpan buktinya dan hubungi OJK 157.','If a collector threatens you, keep proof and contact OJK on 157.')]}}
- if(sav<full){const g=full-sav;return{n:4,t:L(`Langkah 4: dana darurat ${mult} bulan`,`Step 4: a ${mult}-month emergency fund`),big:L('Tambah ','Add ')+rp(g),why:L(`Targetnya ${rp(full)}. Dengan ${rp(left)} per bulan, perlu ${time(mo(g))}.`,`The target is ${rp(full)}. At ${rp(left)} a month, it takes ${time(mo(g))}.`),todo:[L('Atur transfer otomatis setiap gajian.','Set an automatic transfer each payday.'),L('Simpan di tempat yang mudah diambil, bukan di saham atau kripto.','Keep it easy to withdraw, not in stocks or crypto.'),L('Pastikan BPJS Kesehatan keluarga aktif.','Check that your family’s BPJS Kesehatan is active.')]}}
- return{n:5,t:L('Langkah 5: siapkan masa depan','Step 5: build your future'),big:rp(left)+L(' per bulan',' a month'),why:L('Dasarnya sudah kuat. Uang ini bisa diarahkan ke tujuan, sesuai kapan akan dipakai.','Your base is strong. This money can go toward goals, based on when you’ll need it.'),todo:[L('Tulis satu tujuan, jumlahnya, dan kapan dibutuhkan.','Write down one goal, its cost and when you need it.'),L('Mulai kecil di satu produk yang bisa kamu jelaskan sendiri.','Start small with one product you can explain yourself.'),L('Cek izin perusahaannya ke OJK sebelum menyetor uang.','Check the company’s licence with OJK before paying in.')]};
+ if(!inc&&!exp)return{n:0,t:L('Isi angkanya dulu','Fill in your numbers'),big:'',why:L('Kira-kira aja nggak apa-apa.','A rough guess is fine.'),todo:[L('Catat pemasukan dan pengeluaran bulan ini.','Write down this month’s income and spending.')]};
+ if(!exp)return{n:0,t:L('Isi pengeluarannya dulu','Add your spending'),big:'',why:L('Kalau ini kosong, target dana daruratnya belum bisa dihitung.','Without it, we can’t work out your emergency target.'),todo:[L('Jumlahkan makan, rumah, transportasi, dan cicilan.','Add up food, housing, transport and instalments.')]};
+ if(left<=0)return{n:1,t:L('Langkah 1: jangan sampai tekor','Step 1: balance the month'),big:left<0?L('Kurang ','Short by ')+rp(-left):L('Nggak ada sisa','Nothing left over'),why:L('Tiap bulan belum ada sisa, jadi jangan investasi dulu.','There’s no money left each month, so don’t invest yet.'),todo:[L('Catat semua pengeluaran selama 7 hari. Pilih tiga yang paling gampang dikurangi.','Write down every expense for 7 days. Pick the three easiest to cut.'),L('Kalau cicilan kerasa berat, hubungi tempat kamu pinjam sebelum jatuh tempo dan minta keringanan.','If instalments are too heavy, contact the lender before the due date and ask for easier terms.'),L('Jangan ambil pinjol baru buat nutup pinjol lama.','Don’t take a new online loan to pay an old one.')]};
+ if(sav<exp){const g=exp-sav;return{n:2,t:L('Langkah 2: simpanan buat sebulan','Step 2: one month of backup'),big:L('Kumpulkan ','Save ')+rp(g),why:L(`Targetnya ${rp(exp)}, cukup buat hidup sebulan. Kalau semua sisa ${rp(left)} per bulan ditabung, butuh ${time(mo(g))}.`,`The target is ${rp(exp)}, one month of spending. Putting aside all ${rp(left)} left each month takes ${time(mo(g))}.`),todo:[L('Taruh di rekening lain biar nggak kepakai.','Keep it in a separate account so it doesn’t get spent.'),L('Sisihkan pas gajian, jangan nunggu akhir bulan.','Move it on payday, not at the end of the month.'),debt?L('Cicilan minimum tetap dibayar tepat waktu, ya.','Keep paying at least the minimum on your debt, on time.'):L('Pakai cuma kalau darurat.','Use it only for emergencies.')]}}
+ if(debt>0){const x=Math.min(debt,sav-exp),r=debt-x;return{n:3,t:L('Langkah 3: beresin utang yang bunganya gede','Step 3: clear expensive debt'),big:L('Lunasi ','Pay off ')+rp(debt),why:(x?L(`Kamu bisa pakai ${rp(x)} dari tabungan dan masih punya simpanan buat sebulan. `,`You could use ${rp(x)} from savings and still keep one month of backup. `):'')+(r?L(`Sisanya ${rp(r)} butuh ${time(mo(r))} kalau bayar ${rp(left)} per bulan, belum termasuk bunga.`,`The remaining ${rp(r)} takes ${time(mo(r))} at ${rp(left)} a month, before interest.`):''),todo:[L('Bayar minimum semua utang, terus lunasi dulu yang bunganya paling gede.','Pay the minimum on every debt, then clear the highest-interest one first.'),L('Tanya, kalau dilunasi lebih cepat ada penalti atau diskon nggak.','Ask about penalties or discounts for paying early.'),L('Kalau penagihnya ngancam, simpan buktinya dan hubungi OJK 157.','If a collector threatens you, keep proof and contact OJK on 157.')]}}
+ if(sav<full){const g=full-sav;return{n:4,t:L(`Langkah 4: dana darurat ${mult} bulan`,`Step 4: a ${mult}-month emergency fund`),big:L('Tambah ','Add ')+rp(g),why:L(`Targetnya ${rp(full)}. Kalau nabung ${rp(left)} per bulan, butuh ${time(mo(g))}.`,`The target is ${rp(full)}. At ${rp(left)} a month, it takes ${time(mo(g))}.`),todo:[L('Pasang transfer otomatis tiap gajian.','Set an automatic transfer each payday.'),L('Simpan di tempat yang gampang diambil, jangan di saham atau kripto.','Keep it easy to withdraw, not in stocks or crypto.'),L('Cek BPJS Kesehatan keluarga masih aktif.','Check that your family’s BPJS Kesehatan is active.')]}}
+ return{n:5,t:L('Langkah 5: siapin masa depan','Step 5: build your future'),big:rp(left)+L(' per bulan',' a month'),why:L('Dasarnya udah kuat. Duit ini bisa buat tujuan kamu, tergantung kapan mau dipakai.','Your base is strong. This money can go toward goals, based on when you’ll need it.'),todo:[L('Tulis satu tujuan, butuh berapa, dan kapan.','Write down one goal, its cost and when you need it.'),L('Mulai kecil dari satu produk yang bisa kamu jelasin sendiri.','Start small with one product you can explain yourself.'),L('Cek izin perusahaannya ke OJK sebelum setor uang.','Check the company’s licence with OJK before paying in.')]};
 }
 function draw(){
  const p=plan(),N=L(['Seimbang','Cadangan','Lunasi utang','Dana darurat','Masa depan'],['Balance','Backup','Clear debt','Safety fund','Future']);
@@ -183,8 +183,8 @@ function draw(){
 }
 function verdict(){
  const h=S.flags.filter(i=>F[i][0]).length,n=S.flags.length;
- $('vt').textContent=h?L('Berhenti. Jangan kirim uang.','Stop. Don’t send money.'):n?L('Hati-hati. Tunda dulu.','Careful. Wait first.'):L('Belum ada tanda yang dicentang','No warning signs ticked');
- $('vd').textContent=h?L('Ini tanda kuat penipuan. Jangan berikan data apa pun, lalu tanyakan ke OJK dan orang yang kamu percaya.','This is a strong sign of a scam. Share no details, then ask OJK and someone you trust.'):n?L('Tutup percakapan dan hubungi pihak aslinya lewat nomor resmi yang kamu cari sendiri.','End the chat and contact the real person or company through an official number you find yourself.'):L('Itu belum berarti aman. Tetap cek izinnya sebelum membayar.','That doesn’t prove it’s safe. Still check the licence before paying.');
+ $('vt').textContent=h?L('Berhenti. Jangan kirim uang.','Stop. Don’t send money.'):n?L('Hati-hati. Tahan dulu.','Careful. Wait first.'):L('Belum ada yang dicentang','No warning signs ticked');
+ $('vd').textContent=h?L('Ini ciri-ciri penipuan. Jangan kasih data apa pun, terus tanya ke OJK dan orang yang kamu percaya.','This is a strong sign of a scam. Share no details, then ask OJK and someone you trust.'):n?L('Tutup chat atau teleponnya, terus hubungi pihak aslinya lewat nomor resmi yang kamu cari sendiri.','End the chat and contact the real person or company through an official number you find yourself.'):L('Bukan berarti aman, ya. Tetap cek izinnya sebelum bayar.','That doesn’t prove it’s safe. Still check the licence before paying.');
 }
 function lang(){
  document.documentElement.lang=en?'en':'id';$('lang').textContent=en?'Bahasa Indonesia':'English';
@@ -196,24 +196,24 @@ function fill(){for(const k in EX)$(k).value=S[k]===''?'':num(S[k]);$('dep').che
 
 const MF=['target','start','monthly'];
 const G=[['Dana darurat','Emergency fund'],['Sekolah anak','Education'],['Rumah','Home'],['Haji atau umrah','Pilgrimage'],['Pensiun','Retirement'],['Usaha','Business'],['Lainnya','Others']];
-const T=[['Jual semua, aku tidak bisa tidur','Sell it all, I can’t sleep'],['Cemas, tapi menunggu','Worry, but wait'],['Tenang, aku paham ini bisa terjadi','Stay calm, I know this happens']];
-const C=[['Langsung terganggu','Hit straight away'],['Sedikit terganggu','A little harder'],['Tidak berpengaruh','No effect']];
+const T=[['Jual semua, nggak bisa tidur','Sell it all, I can’t sleep'],['Deg-degan, tapi tunggu dulu','Worry, but wait'],['Santai, emang bisa naik turun','Stay calm, I know this happens']];
+const C=[['Langsung keganggu','Hit straight away'],['Keganggu dikit','A little harder'],['Nggak ngaruh','No effect']];
 // name, minimum risk level (4 = always beyond the limit), mean %, volatility, what, gain, danger
 const A=[
-[['Tabungan bank','Bank savings'],1,.5,0,['Uang disimpan di bank dan bisa diambil kapan saja.','Money kept at a bank that you can take out any time.'],['Bunga kecil.','A little interest.'],['Nilainya pelan-pelan kalah dari kenaikan harga. Biaya admin bisa lebih besar dari bunganya.','Rising prices slowly eat its value. Admin fees can be bigger than the interest.'],['Dijamin LPS kalau syaratnya terpenuhi.','Covered by LPS if the conditions are met.']],
-[['Deposito','Time deposit'],1,2.2,.3,['Uang dititipkan di bank untuk waktu tertentu, misalnya 3 bulan.','Money left with a bank for a set time, such as 3 months.'],['Bunga yang sudah disepakati di awal, dipotong pajak.','Interest agreed at the start, minus tax.'],['Biasanya kena penalti kalau diambil sebelum waktunya.','There’s usually a penalty for taking it out early.'],['Dijamin LPS kalau syaratnya terpenuhi.','Covered by LPS if the conditions are met.']],
-[['Reksa dana pasar uang','Money market fund'],2,3.5,1,['Uang banyak orang dikumpulkan, lalu dikelola di deposito dan surat utang jangka pendek.','Many people’s money is pooled and placed in deposits and short-term debt.'],['Nilainya biasanya naik pelan-pelan.','Its value usually rises slowly.'],['Nilainya tetap bisa turun, dan pencairannya bisa butuh beberapa hari.','It can still fall, and cashing out can take a few days.'],['Tidak dijamin LPS.','Not covered by LPS.']],
-[['SBN ritel','Retail government bond'],2,5,1,['Kamu meminjamkan uang ke pemerintah Indonesia untuk beberapa tahun.','You lend money to the Indonesian government for a few years.'],['Menerima imbal hasil secara rutin, lalu pokoknya kembali saat jatuh tempo.','You get regular payments, then your money back at the end.'],['Uang bisa terkunci. Kalau dijual sebelum jatuh tempo, harganya bisa lebih rendah.','Money can be locked in. Selling early can mean a lower price.'],['Dibayar oleh negara, bukan dijamin LPS.','Backed by the state, not LPS.']],
-[['Emas','Gold'],3,6,16,['Logam mulia yang dibeli sebagai batangan atau lewat aplikasi berizin.','A precious metal bought as bars or through a licensed app.'],['Untung hanya kalau harga jual lebih tinggi dari harga beli.','You gain only if you sell for more than you paid.'],['Harga bisa turun bertahun-tahun, dan ada selisih antara harga beli dan jual.','Prices can fall for years, and buying costs more than you get when selling.'],['Tidak dijamin LPS. Emas palsu juga ada.','Not covered by LPS. Fakes exist too.']],
-[['Reksa dana saham','Stock fund'],3,8,20,['Uang banyak orang dibelikan saham dari banyak perusahaan.','Many people’s money buys shares in many companies.'],['Ikut untung kalau perusahaan-perusahaan itu tumbuh.','You share the gains if those companies grow.'],['Bisa turun tajam dalam setahun, dan lama untuk pulih.','It can drop sharply in a year and take long to recover.'],['Tidak dijamin LPS.','Not covered by LPS.']],
-[['Kripto','Crypto'],4,8,70,['Aset digital yang harganya ditentukan oleh pembeli dan penjual.','A digital asset priced purely by buyers and sellers.'],['Untung hanya kalau harganya naik setelah kamu beli.','You gain only if the price rises after you buy.'],['Bisa kehilangan sebagian besar atau semua nilainya. Banyak koin dan aplikasi palsu.','It can lose most or all of its value. Fake coins and apps are common.'],['Tidak dijamin LPS. Pakai hanya uang yang siap hilang semua.','Not covered by LPS. Only use money you could lose completely.']]];
+[['Tabungan bank','Bank savings'],1,.5,0,['Duit disimpan di bank dan bisa diambil kapan aja.','Money kept at a bank that you can take out any time.'],['Bunga kecil.','A little interest.'],['Pelan-pelan kalah sama harga barang yang naik. Biaya admin bisa lebih gede dari bunganya.','Rising prices slowly eat its value. Admin fees can be bigger than the interest.'],['Dijamin LPS kalau syaratnya terpenuhi.','Covered by LPS if the conditions are met.']],
+[['Deposito','Time deposit'],1,2.2,.3,['Duit dititip di bank buat jangka waktu tertentu, misalnya 3 bulan.','Money left with a bank for a set time, such as 3 months.'],['Bunganya disepakati di awal, terus dipotong pajak.','Interest agreed at the start, minus tax.'],['Biasanya kena penalti kalau diambil sebelum waktunya.','There’s usually a penalty for taking it out early.'],['Dijamin LPS kalau syaratnya terpenuhi.','Covered by LPS if the conditions are met.']],
+[['Reksa dana pasar uang','Money market fund'],2,3.5,1,['Duit banyak orang dikumpulin, terus ditaruh di deposito dan surat utang jangka pendek.','Many people’s money is pooled and placed in deposits and short-term debt.'],['Nilainya biasanya naik pelan-pelan.','Its value usually rises slowly.'],['Tetap bisa turun, dan cairnya bisa butuh beberapa hari.','It can still fall, and cashing out can take a few days.'],['Nggak dijamin LPS.','Not covered by LPS.']],
+[['SBN ritel','Retail government bond'],2,5,1,['Kamu minjemin duit ke pemerintah Indonesia selama beberapa tahun.','You lend money to the Indonesian government for a few years.'],['Dapat hasil rutin, terus modalnya balik pas jatuh tempo.','You get regular payments, then your money back at the end.'],['Duitnya bisa terkunci. Kalau dijual sebelum jatuh tempo, harganya bisa lebih rendah.','Money can be locked in. Selling early can mean a lower price.'],['Dibayar oleh negara, bukan dijamin LPS.','Backed by the state, not LPS.']],
+[['Emas','Gold'],3,6,16,['Logam mulia yang dibeli sebagai batangan atau lewat aplikasi berizin.','A precious metal bought as bars or through a licensed app.'],['Untung cuma kalau harga jualnya lebih tinggi dari harga beli.','You gain only if you sell for more than you paid.'],['Harga bisa turun bertahun-tahun, dan ada selisih antara harga beli dan jual.','Prices can fall for years, and buying costs more than you get when selling.'],['Nggak dijamin LPS. Emas palsu juga ada.','Not covered by LPS. Fakes exist too.']],
+[['Reksa dana saham','Stock fund'],3,8,20,['Duit banyak orang dikumpulin buat beli saham banyak perusahaan.','Many people’s money buys shares in many companies.'],['Kamu ikut untung kalau perusahaannya berkembang.','You share the gains if those companies grow.'],['Bisa turun jauh dalam setahun, dan baliknya bisa lama.','It can drop sharply in a year and take long to recover.'],['Nggak dijamin LPS.','Not covered by LPS.']],
+[['Kripto','Crypto'],4,8,70,['Aset digital yang harganya cuma tergantung pembeli dan penjual.','A digital asset priced purely by buyers and sellers.'],['Untung cuma kalau harganya naik setelah kamu beli.','You gain only if the price rises after you buy.'],['Bisa kehilangan sebagian besar atau semua nilainya. Banyak koin dan aplikasi palsu.','It can lose most or all of its value. Fake coins and apps are common.'],['Nggak dijamin LPS. Pakai cuma duit yang kamu siap hilang semua.','Not covered by LPS. Only use money you could lose completely.']]];
 const x=p=>p[en?1:0],yrs=()=>Math.min(40,Math.max(1,S.years||1));
 function level(){
  const y=yrs(),n=plan().n,hz=y<=1?1:y<5?2:3;
- if(S.goal===0)return[1,L('Dana darurat harus selalu siap, jadi jangan ambil risiko.','Emergency money must always be ready, so take no risk with it.')];
- if(n>0&&n<4)return[1,L('Selesaikan dulu langkah 1 sampai 3 di atas. Sampai saat itu, simpan uang di tempat yang tenang.','Finish steps 1 to 3 above first. Until then, keep money somewhere calm.')];
+ if(S.goal===0)return[1,L('Dana darurat harus selalu siap dipakai, jadi jangan ambil risiko.','Emergency money must always be ready, so take no risk with it.')];
+ if(n>0&&n<4)return[1,L('Beresin dulu langkah 1 sampai 3 di atas. Sebelum itu, taruh duit di tempat yang aman-aman aja.','Finish steps 1 to 3 above first. Until then, keep money somewhere calm.')];
  const l=Math.min(hz,S.tol+1,S.cap+1);
- return[l,l===hz&&hz<3?L(`Uangnya dibutuhkan dalam ${y} tahun, jadi waktu untuk pulih dari kerugian terbatas.`,`You need the money in ${y} year${y>1?'s':''}, so there’s limited time to recover from a loss.`):l<3?L('Batas ini mengikuti jawabanmu yang paling hati-hati.','This follows your most careful answer.'):L('Waktumu panjang dan kamu siap melihat nilainya turun. Tetap sebarkan uangnya.','You have time and can handle drops. Still spread the money around.')];
+ return[l,l===hz&&hz<3?L(`Duitnya dipakai ${y} tahun lagi. Kalau rugi, waktu buat balik modalnya nggak banyak.`,`You need the money in ${y} year${y>1?'s':''}, so there’s limited time to recover from a loss.`):l<3?L('Ini ngikutin jawaban kamu yang paling hati-hati.','This follows your most careful answer.'):L('Waktu kamu masih panjang dan kamu siap kalau nilainya turun. Tetap jangan taruh semua di satu tempat.','You have time and can handle drops. Still spread the money around.')];
 }
 function simulate(m,v){
  const y=yrs(),M=y*12,K=600,step=Math.max(1,Math.round(M/40)),mu=(Math.log(1+m/100)-(v/100)**2/2)/12,sd=v/100/Math.sqrt(12);
@@ -239,17 +239,17 @@ function chart(){
 function goals(){
  const ops=(id,arr,k)=>$(id).innerHTML=arr.map((o,i)=>`<button type="button" id="${id}${i}" data-k="${k}" data-v="${i}" aria-pressed="${S[k]===i}">${x(o)}</button>`).join('');
  $('ow').hidden=S.goal!==6;const f=document.activeElement?.id;ops('goal',G,'goal');ops('tol',T,'tol');ops('cap',C,'cap');
- const [l,w]=level();$('lv').textContent=L(['Tenang','Seimbang','Bertumbuh'],['Calm','Balanced','Growth'])[l-1];$('lw').textContent=w;
- $('as').innerHTML=A.map((a,i)=>`<button type="button" id="as${i}" data-k="as" data-v="${i}" aria-pressed="${S.as===i}">${x(a[0])}<small>${a[1]<=l?L('Dalam batasmu','Within your limit'):L('Di atas batasmu','Above your limit')}</small></button>`).join('');
+ const [l,w]=level();$('lv').textContent=L(['Main aman','Seimbang','Siap naik turun'],['Calm','Balanced','Growth'])[l-1];$('lw').textContent=w;
+ $('as').innerHTML=A.map((a,i)=>`<button type="button" id="as${i}" data-k="as" data-v="${i}" aria-pressed="${S.as===i}">${x(a[0])}<small>${a[1]<=l?L('Masih di levelmu','Within your limit'):L('Di atas levelmu','Above your limit')}</small></button>`).join('');
  if(f&&/^(goal|tol|cap|as)\d/.test(f))$(f)?.focus();
  const a=A[S.as],m=S.rates[S.as]??a[2];
- $('info').innerHTML=`<h3>${x(a[0])}</h3><p><b>${L('Apa itu?','What is it?')}</b>${x(a[4])}</p><p><b>${L('Dari mana untungnya?','How do you gain?')}</b>${x(a[5])}</p><p><b>${L('Apa risikonya?','What can go wrong?')}</b>${x(a[6])}</p><p><b>${L('Siapa yang menjamin?','Who protects it?')}</b>${x(a[7])}</p>`;
+ $('info').innerHTML=`<h3>${x(a[0])}</h3><p><b>${L('Apa itu?','What is it?')}</b>${x(a[4])}</p><p><b>${L('Untungnya dari mana?','How do you gain?')}</b>${x(a[5])}</p><p><b>${L('Risikonya apa?','What can go wrong?')}</b>${x(a[6])}</p><p><b>${L('Siapa yang jamin?','Who protects it?')}</b>${x(a[7])}</p>`;
  if(document.activeElement!==$('rate'))$('rate').value=String(m).replace('.',en?'.':',');
  R=simulate(m,a[3]);const e=R.pts.at(-1),P=q=>q>.99?L('lebih dari 99%','over 99%'):q<.01?L('kurang dari 1%','under 1%'):num(q*100)+'%';
  $('st').textContent=L(`${x(a[0])} selama ${yrs()} tahun`,`${x(a[0])} for ${yrs()} year${yrs()>1?'s':''}`);
  $('go').disabled=false;year(R.M);tower?.();
  const real=e[2]/1.03**yrs();
- $('hit').textContent=L(`Uang yang kamu setor: Rp${short(R.paid)}. `,`Money you put in: Rp${short(R.paid)}. `)+(S.target?L(`Target tercapai di ${P(R.hit)} simulasi. `,`The target is reached in ${P(R.hit)} of simulations. `):'')+L(`Hasil akhirnya lebih kecil dari setoran di ${P(R.loss)} simulasi. Kalau harga naik 3% per tahun, hasil tengah terasa seperti Rp${short(real)} hari ini.`,`You end with less than you put in in ${P(R.loss)} of simulations. If prices rise 3% a year, the middle result feels like Rp${short(real)} today.`);
+ $('hit').textContent=L(`Duit yang kamu setor: Rp${short(R.paid)}. `,`Money you put in: Rp${short(R.paid)}. `)+(S.target?L(`Targetnya tercapai di ${P(R.hit)} simulasi. `,`The target is reached in ${P(R.hit)} of simulations. `):'')+L(`Rugi di ${P(R.loss)} simulasi. Kalau harga barang naik 3% per tahun, hasil “Tengah” rasanya kayak Rp${short(real)} sekarang.`,`You end with less than you put in in ${P(R.loss)} of simulations. If prices rise 3% a year, the middle result feels like Rp${short(real)} today.`);
  $('sim').setAttribute('aria-label',$('hit').textContent);$('tow').setAttribute('aria-label',$('hit').textContent);chart();
 }
 $('tujuan').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){S[b.dataset.k]=+b.dataset.v;save();goals();if(b.dataset.k==='as')tower?.('play')}});
@@ -301,11 +301,11 @@ function kit(cv){ // shared 3D helpers: renderer, lights, shapes, character
  return{T,R3,sc,cam,root,mat,mesh,ball,tube,coin,person,pig,kick,loop:f=>{fn=f},now:()=>clock,fit:f=>{const ro=new ResizeObserver(()=>{const w=cv.clientWidth,hh=cv.clientHeight;if(!w||!hh)return;R3.setSize(w,hh,false);cam.aspect=w/hh;f(cam.aspect);cam.updateProjectionMatrix();kick()});ro.observe(cv)}};
 }
 const TIPS=()=>[
- [L('Hai, aku Nabu! Pastikan uang masuk lebih besar dari uang keluar.','Hi, I’m Nabu! Make sure more money comes in than goes out.'),L('Seimbang: uang masuk lebih besar dari pengeluaran.','Balance: more comes in than goes out.')],
- [L('Hai, aku Nabu! Yuk, isi celengan untuk satu bulan dulu.','Hi, I’m Nabu! Let’s fill the piggy bank with one month first.'),L('Cadangan: simpan satu bulan pengeluaran.','Backup: save one month of spending.')],
- [L('Hai, aku Nabu! Saatnya melepas utang yang bunganya mahal.','Hi, I’m Nabu! Time to shake off expensive debt.'),L('Lunasi utang: mulai dari bunga paling tinggi.','Clear debt: start with the highest interest.')],
- [L('Hai, aku Nabu! Sedikit lagi, kita kuatkan dana darurat.','Hi, I’m Nabu! Nearly there, let’s grow the safety fund.'),L('Dana darurat: 3 sampai 6 bulan pengeluaran.','Safety fund: 3 to 6 months of spending.')],
- [L('Hore, sampai di atas! Sekarang pilih tujuanmu.','Hooray, the top! Now choose your goal.'),L('Masa depan: menabung dan berinvestasi untuk tujuanmu.','Future: save and invest for your goals.')]];
+ [L('Hai, aku Nabu! Yuk, atur biar pemasukan lebih gede dari pengeluaran.','Hi, I’m Nabu! Make sure more money comes in than goes out.'),L('Seimbang: pemasukan lebih gede dari pengeluaran.','Balance: more comes in than goes out.')],
+ [L('Hai, aku Nabu! Yuk, isi celengan buat jaga-jaga sebulan dulu.','Hi, I’m Nabu! Let’s fill the piggy bank with one month first.'),L('Cadangan: simpan duit buat hidup sebulan.','Backup: save one month of spending.')],
+ [L('Hai, aku Nabu! Yuk, beresin utang yang bunganya gede.','Hi, I’m Nabu! Time to shake off expensive debt.'),L('Lunasi utang: mulai dari yang bunganya paling gede.','Clear debt: start with the highest interest.')],
+ [L('Hai, aku Nabu! Dikit lagi, kita tambah dana daruratnya.','Hi, I’m Nabu! Nearly there, let’s grow the safety fund.'),L('Dana darurat: cukup buat hidup 3 sampai 6 bulan.','Safety fund: 3 to 6 months of spending.')],
+ [L('Hore, sampai atas! Sekarang duitnya mau buat apa?','Hooray, the top! Now choose your goal.'),L('Masa depan: nabung dan investasi buat tujuan kamu.','Future: save and invest for your goals.')]];
 function welcome3d(){
  const cv=$('scene'),k=kit(cv),{T,root,mesh,mat,ball,tube,coin}=k,say=$('say');$('stairs').hidden=true;cv.hidden=say.hidden=false;
  const COL=['#d92f6b','#c94a12','#0b7f73','#7446c9','#1e63bd'],top=i=>.95+i*.48,X=i=>(i-2)*1.04;
@@ -353,7 +353,7 @@ function towers3d(){
  const rider=k.person();rider.me.scale.setScalar(.62);const pig=k.pig();pig.scale.setScalar(.6);
  const cx=i=>((i+.5)/4-.5)*W;
  tower=cmd=>{top=Math.max(...R.pts.map(a=>Math.max(a[3],a[4])),1);if(S.target&&S.target<=top*1.6)top=Math.max(top,S.target);
-  $('unit').textContent=L(`1 keping koin penuh = sekitar Rp${short(top/N)}. “Buruk” dan “Bagus” adalah batas 10% hasil terendah dan tertinggi dari simulasi.`,`1 full coin = about Rp${short(top/N)}. “Bad” and “Good” mark the lowest and highest 10% of the simulated results.`);
+  $('unit').textContent=L(`1 keping koin penuh = sekitar Rp${short(top/N)}. “Buruk” dan “Bagus” itu batas 10% hasil paling jelek dan paling bagus dari simulasi.`,`1 full coin = about Rp${short(top/N)}. “Bad” and “Good” mark the lowest and highest 10% of the simulated results.`);
   $('flat').textContent=line?L('Lihat menara 3D','See 3D towers'):L('Lihat grafik garis','See line chart');
   if(cmd==='play'&&!still&&!line){year(0);playing=true}else if(cmd!=='seek')playing=false;k.kick()};
  k.loop((c,dt)=>{
