@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEA Web3 Starter Jobs</title>
+<meta name="description" content="Hand-checked internships and junior roles for getting into Web3: Web3 roles first, plus Web2 roles that build Web3 skills. Remote first, any country, with visa needs flagged and links to official postings.">
+<meta property="og:title" content="SEA Web3 Starter Jobs">
+<meta property="og:description" content="Hand-checked internships and junior roles for getting into Web3: Web3 roles first, plus Web2 roles that build Web3 skills. Remote first, any country, with visa needs flagged and links to official postings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timothyhanzell.com/jobs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@timmyhnzl">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7a63'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3ESEA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column of role cards, filters under a plain header. Built for phones first. */
+:root {
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --fg: #15211d;
+  --muted: #5b6b65;
+  --line: #d9e2de;
+  --accent: #0b7a63;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefe9;
+  --warn: #9a4a12;
+  --warn-soft: #f7e6d8;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1412; --surface: #151d1a; --fg: #e4ece8; --muted: #95a59f; --line: #26322e;
+    --accent: #43c2a2; --accent-ink: #06231c; --accent-soft: #163a31; --warn: #f0a66d; --warn-soft: #3a2414;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+}
+.wrap {
+  max-width: 720px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: grid; gap: 20px;
+}
+header { display: grid; gap: 10px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--accent);
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 6vw, 36px);
+  line-height: 1.1; margin: 0; text-wrap: balance;
+}
+.lede { margin: 0; color: var(--muted); max-width: 60ch; }
+.lede a { color: var(--accent); }
+.meta-line {
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 6px 14px;
+}
+.notice {
+  background: var(--warn-soft); color: var(--fg); border-radius: 10px;
+  padding: 12px 14px; font-size: 14px;
+}
+.notice strong { color: var(--warn); }
+.filters { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 13px var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip:focus-visible, .toggle input:focus-visible, .apply:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.list { display: grid; gap: 12px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; display: grid; gap: 10px; min-width: 0;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.company { font-weight: 600; font-size: 13px; color: var(--muted); }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em;
+  border-radius: 6px; padding: 2px 8px; background: var(--accent-soft); color: var(--fg);
+}
+.pill.stretch { background: var(--warn-soft); color: var(--warn); }
+.pill.web2 { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.pill.visa { background: var(--warn-soft); color: var(--warn); }
+.pill.novisa { background: var(--accent-soft); color: var(--fg); }
+.card h2 {
+  font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 1.25;
+  margin: 0; text-wrap: balance;
+}
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; min-width: 0; }
+.note { margin: 0; font-size: 14px; border-left: 2px solid var(--accent); padding-left: 10px; }
+.note b { font-weight: 600; }
+.apply {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent); color: var(--accent-ink); text-decoration: none;
+  font-weight: 600; font-size: 14px; border-radius: 8px; padding: 8px 14px;
+}
+.empty { color: var(--muted); text-align: center; padding: 24px 0; }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer p { margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .chip { transition: background 0.15s, color 0.15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Entry-level · Web3 first · Remote first · Any country</div>
+    <h1>SEA Web3 Starter Jobs</h1>
+    <p class="lede">Internships and junior roles I'm looking at as an Indonesian student in Taiwan trying to land my first Web3 job. Web3 roles come first, plus some Web2 roles that build skills Web3 teams hire for, like community, support, safety, research and AI work. Every role links to the official posting, says whether you'd likely need a visa, and notes what it actually asks for. By <a href="https://x.com/timmyhnzl" target="_blank" rel="noopener">@timmyhnzl</a>.</p>
+    <div class="meta-line"><span>Last checked: 23 Dec 2026</span><span>Checked daily</span></div>
+  </header>
+
+  <div class="notice"><strong>Before you apply:</strong> always apply on the company's own site. Real companies never ask you to pay to apply, and never ask for your wallet or seed phrase.</div>
+
+  <section class="filters" aria-label="Filter roles">
+    <div class="chips" id="kindChips" role="group" aria-label="Web3 or Web2"></div>
+    <div class="chips" id="trackChips" role="group" aria-label="Role type"></div>
+    <label class="toggle"><input type="checkbox" id="noMandarin"> Hide roles that require Mandarin</label>
+    <label class="toggle"><input type="checkbox" id="noVisa"> Only roles with no visa needed (remote)</label>
+    <div class="count" id="count" aria-live="polite"></div>
+  </section>
+
+  <section class="list" id="list" aria-label="Roles"></section>
+
+  <footer>
+    <p>Made by Timothy Hanzell. <a href="/" style="color:var(--accent)">See my portfolio</a></p>
+    <p>Every role is checked against the company's own job system before it goes up, and closed roles come down every day.</p>
+    <p>"Web2 skill-builder" roles aren't crypto jobs, but the work (community, support, trust and safety, research, AI tools) is what Web3 teams hire for. "Visa" is a best guess from the posting's location and wording: check the posting before you apply.</p>
+    <p>"Stretch" means the posting asks for experience or a portfolio most beginners won't have yet. Still worth a look if you're close.</p>
+  </footer>
+</div>
+
+<script>
+const ROLES = [
+  {
+    company: "Luno", title: "Countries Intern", track: "Operations",
+    where: "Indonesia (Jakarta office) · Work from home or office",
+    commitment: "6–12 month full-time internship",
+    who: "Final-year students (semester 7+) or fresh grads, any relevant major",
+    lang: "Fluent Bahasa Indonesia and proficient English required", mandarin: false, stretch: false,
+    note: "Reviews SEO and translated content, supports campaigns, community management and events, and helps with data, documents and vendor or partner onboarding paperwork. Asks for Google Workspace or Microsoft Office skills and attention to detail. Student organization, campus event or internship experience is a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Office-based in Jakarta: needs the right to work in Indonesia (not stated)",
+    url: "https://job-boards.greenhouse.io/luno/jobs/8445682"
+  },
+  {
+    company: "Luno", title: "Social Media Support Associate", track: "Community",
+    where: "Hybrid · Malaysia (Kuala Lumpur office)",
+    commitment: "3–6 month internship",
+    who: "Current students or recent grads in communications, marketing, media or similar",
+    lang: "English and Bahasa Melayu required; Mandarin a plus", mandarin: false, stretch: false,
+    note: "Replies to comments and messages, removes spam and escalates scams, supports polls and AMAs, and presents short explainer videos on camera. Asks for confidence on camera and active use of Facebook, Instagram and Reddit. Shortlisted applicants do an on-camera screen test.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Hybrid in Kuala Lumpur: likely needs the right to work in Malaysia (not stated)",
+    url: "https://job-boards.greenhouse.io/luno/jobs/8411095"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Marketing (South East Asia)", track: "Community",
+    where: "Remote-first · Philippines",
+    commitment: "Internship program (length not stated)",
+    who: "Current university students",
+    lang: "English required; other languages a plus", mandarin: false, stretch: false,
+    note: "Helps grow local social channels and community forums, manages KOL and affiliate contacts, and plans online and offline events. Asks for current enrollment in a degree, interest in community management and basic crypto knowledge. May need to be online outside normal hours.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first but tied to the Philippines: likely needs to live and work there (not stated)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5015084101"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Growth Marketing (Vietnam)", track: "Growth & Marketing",
+    where: "Remote-first · Vietnam",
+    commitment: "3–6 month internship",
+    who: "Current students or recent grads in marketing, business, finance, economics or similar",
+    lang: "Not specified (role localizes campaigns for Vietnamese users)", mandarin: false, stretch: false,
+    note: "Prepares paid ad materials, runs and tracks growth and lifecycle campaigns, and localizes regional campaigns for Vietnam. Asks for attention to detail, interest in fintech or investing, data analysis, and community and social content skills. A portfolio is a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first but tied to Vietnam: likely needs to live and work there (not stated)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5020869101"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Social & Content", track: "Content",
+    where: "Remote-first · Philippines",
+    commitment: "3–6 month internship",
+    who: "Students and recent grads with some marketing or social media experience",
+    lang: "English and Tagalog required", mandarin: false, stretch: true,
+    note: "Creates localized social, blog and campaign content for the Philippines, runs local social channels and helps with SEO. Asks for hands-on experience running a brand's social accounts plus working knowledge of SEO tools and Google Analytics.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first but tied to the Philippines: likely needs to live and work there (not stated)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5026804101"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Events", track: "Operations",
+    where: "Remote-first · Malaysia or Singapore (also Hong Kong or UAE)",
+    commitment: "3–6 month internship",
+    who: "Current university students or grads from the last 2 years",
+    lang: "Fluent English required; other languages a plus", mandarin: false, stretch: false,
+    note: "Supports the Global Events team: logistics, ticketing and guest lists, venue and vendor research, onsite help, and post-event reports. Asks for strong organization, Google Docs and Sheets skills, and some prior event coordination experience.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first, tied to Malaysia, Singapore, Hong Kong or UAE: likely needs the right to work in one (not stated)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5002319101"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Paid Ads (Greater China)", track: "Growth & Marketing",
+    where: "Remote-first · Taiwan (also Hong Kong)",
+    commitment: "3–6 month internship",
+    who: "Current students or recent grads; marketing, communications, business or similar preferred",
+    lang: "Not specified (posting in English and Chinese)", mandarin: false, stretch: false,
+    note: "Helps set up and monitor paid social campaigns on TikTok, Meta, X and Reddit, tracks daily results, gathers data for reports, and helps test ad copy and creative. Asks for interest in digital marketing, a basic understanding of paid ads and attention to detail. Past internships or coursework are a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first, tied to Taiwan or Hong Kong: needs the right to work there (students in Taiwan need a work permit)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5002621101"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Growth Operations (BigPay)", track: "Growth & Marketing",
+    where: "Remote-first · Malaysia, Singapore or Taiwan (also Hong Kong)",
+    commitment: "6-month full-time internship (Jan/Feb to Jun/Jul 2027)",
+    who: "Final-year students or fresh grads in business, marketing, finance, economics or similar",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Supports marketing and communications, tracks campaign results, competitor updates and community feedback, and writes educational content such as blog posts, emails, video scripts and tutorials. Asks for Excel or Google Sheets skills; digital marketing knowledge is a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first, tied to Malaysia, Singapore, Taiwan or Hong Kong: needs the right to work in one (students in Taiwan need a work permit)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5073205101"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Programme - Campaigns Operations", track: "Operations",
+    where: "Remote-first · Malaysia, Singapore or Taiwan (also Hong Kong)",
+    commitment: "3–6 month internship",
+    who: "Current university students or recent grads",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Runs day-to-day campaign work on Binance Square: setup, launches and post-campaign reports. Also collects common user issues, keeps FAQs up to date and handles escalated support tickets. Asks for interest in crypto, attention to detail and strong English and Mandarin. Web3 or creator-economy experience is a plus.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first, tied to Malaysia, Singapore, Taiwan or Hong Kong: needs the right to work in one (students in Taiwan need a work permit)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5002557101"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Business Operations (Binance Pay)", track: "Operations",
+    where: "Remote-first · Malaysia, Singapore or Taiwan (also Hong Kong)",
+    commitment: "3–6 month internship (form asks about 6 months full-time, Jan/Feb to Jun/Jul 2027)",
+    who: "Current university students or grads from the last 2 years; marketing, finance, economics, business or similar",
+    lang: "English and Mandarin required", mandarin: true, stretch: false,
+    note: "Supports merchant assessment, partner onboarding, due diligence and integration tracking, monitors merchant performance, and keeps SOPs and documents up to date. Asks for Excel and data analysis skills and attention to detail. BD, crypto knowledge or past internships are a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote-first, tied to Malaysia, Singapore, Taiwan or Hong Kong: needs the right to work in one (students in Taiwan need a work permit)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5077767101"
+  },
+  {
+    company: "Coins.ph", title: "Sales Associate (Vismin)", track: "Operations",
+    where: "Hybrid · Visayas / Mindanao, Philippines",
+    commitment: "Not stated",
+    who: "Fresh graduates welcome; 1–3 years in sales or BD preferred",
+    lang: "Not specified (posting in English)", mandarin: false, stretch: false,
+    note: "Collects KYC documents and agreements from new business clients, checks paperwork, and keeps CRM records updated between sales and onboarding teams. Asks for a bachelor's degree in business, marketing or a related field.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Hybrid in the Philippines: needs the right to work there (not stated)",
+    url: "https://jobs.lever.co/coins/829bde30-0868-4c67-ac80-b414ce1c7935"
+  },
+  {
+    company: "BTSE", title: "[Web3] Junior Operations Support Associate (Mandarin-speaking)", track: "Operations",
+    where: "Remote · Malaysia",
+    commitment: "Full-time",
+    who: "No years of experience stated; a degree and customer service or risk experience are a plus",
+    lang: "Mandarin and English required", mandarin: true, stretch: false,
+    note: "Supports customer onboarding and KYC checks, tracks reported service cases, and helps keep FAQs and process documents up to date. Asks for problem-solving, number and analysis skills, and willingness to work shifts.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote but based in Malaysia: likely needs the right to work there (not stated)",
+    url: "https://jobs.lever.co/BTSE/544a4e76-8e39-42a9-9b20-c738dc239aff"
+  },
+  {
+    company: "OKX", title: "Business Assistant 业务助理", track: "BD & Partnerships",
+    where: "Singapore",
+    commitment: "Not stated",
+    who: "1–3 years of work experience; strong recent graduates also considered",
+    lang: "Mandarin required; English preferred", mandarin: true, stretch: true,
+    note: "Supports the Regional Head on business and growth work: drafts proposals and industry analyses, tracks competitors, and joins some partnership discussions. Prioritizes applicants who can already work in Singapore without sponsorship.",
+    kind: "Web3", visaNeeded: "yes",
+    visa: "Singapore: posting prefers people who can already work there without sponsorship",
+    url: "https://job-boards.greenhouse.io/okx/jobs/7648699003"
+  },
+  {
+    company: "Bybit", title: "Governance Intern / Business Manager", track: "Operations",
+    where: "Remote · Europe",
+    commitment: "Internship (length not stated; European business hours)",
+    who: "Bachelor's degree or higher; at least 1 year of relevant experience (2+ preferred)",
+    lang: "Fluent English required; Mandarin or a European language a plus", mandarin: false, stretch: true,
+    note: "Supports fiat governance and business coordination: project management, data analysis, market and competitor research, business cases and reporting across teams. Asks for a basic understanding of crypto, fiat payments or cards, and availability during European business hours.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Remote within Europe: application asks if you can legally work in the country where the role is based (sponsorship not stated)",
+    url: "https://job-boards.eu.greenhouse.io/bybit/jobs/5048918101"
+  },
+  {
+    company: "OneSavie Lab (AIFT)", title: "Web3 Internship - Product Management Intern, OneSavie Lab", track: "Research & AI",
+    where: "Taiwan (Taipei office)",
+    commitment: "Internship (length and hours not stated)",
+    who: "University students or above preferred; interest in marketing, media or business a plus",
+    lang: "Not specified (posting in Traditional Chinese); English a plus", mandarin: false, stretch: false,
+    note: "Works with product managers and engineers on Web3 risk-monitoring tools: uses AI to automate market and team background research, analyzes Web3 project risk, and helps with product documentation. Requires an understanding of crypto, Web3 communication and tools like ChatGPT. Interview includes an onsite meeting.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Office in Taipei: needs the right to work in Taiwan (students in Taiwan need a work permit)",
+    url: "https://job-boards.greenhouse.io/aift/jobs/5034883004"
+  },
+  {
+    company: "Binance", title: "Binance Accelerator Program - Security - Content & Product Operations", track: "Support & Safety",
+    where: "Singapore (also Hong Kong)",
+    commitment: "3–6 month internship",
+    who: "Full-time undergraduate or graduate students in good standing, or recent grads",
+    lang: "Strong English writing and editing required", mandarin: false, stretch: false,
+    note: "Writes security awareness content and educational articles, helps run internal security platforms (planning, publishing, tracking results), makes simple banners and posters, and supports product managers with requirements and documentation. Asks for basic design skills (Canva, Figma or Photoshop); interest in cybersecurity preferred. Experience is a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Based in Singapore or Hong Kong: likely needs the right to work in one (not stated)",
+    url: "https://job-boards.eu.greenhouse.io/binance/jobs/5075910101"
+  },
+  {
+    company: "StraitsX", title: "Banking Operations Intern", track: "Operations",
+    where: "Indonesia (Jakarta office)",
+    commitment: "Internship (length and hours not stated)",
+    who: "Final-semester students or fresh grads in finance, business, accounting, economics or similar",
+    lang: "Not specified (posting in English)", mandarin: false, stretch: false,
+    note: "Gathers KYC and company documents for new bank account setups, keeps a daily bank onboarding tracker, drafts replies to banking partners, and helps build a bank onboarding checklist. Asks for attention to detail and Microsoft Office or Google Workspace skills. KYC, AML or compliance knowledge is a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Office-based in Jakarta: needs the right to work in Indonesia (not stated)",
+    url: "https://job-boards.eu.greenhouse.io/straitsx/jobs/5017325101"
+  },
+  {
+    company: "StraitsX", title: "Product Operations Internship", track: "Operations",
+    where: "Indonesia (Jakarta) or Singapore",
+    commitment: "Internship (length and hours not stated; involves daily shift operations)",
+    who: "Interns; no experience level stated",
+    lang: "Not specified (posting in English)", mandarin: false, stretch: false,
+    note: "Helps with daily settlement of fiat and blockchain transactions, reconciliations, operational logs and issue escalation, and uses AI tools to automate fixes for process gaps. Asks for problem-solving, organization, analysis, communication and comfort with AI tools. Knowledge of stablecoins, blockchain networks or DeFi is a plus, not required.",
+    kind: "Web3", visaNeeded: "likely",
+    visa: "Based in Jakarta or Singapore: needs the right to work in one (not stated)",
+    url: "https://job-boards.eu.greenhouse.io/straitsx/jobs/5032969101"
+  }
+];
+
+// kind: "Web3" or "Web2" (Web2 roles that build skills for a Web3 career).
+// visaNeeded: "no" (fully remote, open to your country), "likely" (tied to a country, not stated), "yes" (posting says so).
+const TRACKS = ["All", "Community", "Content", "Growth & Marketing", "BD & Partnerships", "Operations", "Support & Safety", "Research & AI"];
+const KINDS = ["All", "Web3", "Web2"];
+const KIND_LABEL = { "All": "Web3 + Web2", "Web3": "Web3", "Web2": "Web2 skill-builders" };
+const VISA_LABEL = { no: "No visa needed", likely: "Visa likely", yes: "Visa needed" };
+let activeTrack = "All";
+let activeKind = "All";
+
+// Web3 first, then remote roles with no visa needed.
+const ORDER = { no: 0, likely: 1, yes: 2 };
+ROLES.sort((a, b) => ((a.kind === "Web3" ? 0 : 1) - (b.kind === "Web3" ? 0 : 1)) || ((ORDER[a.visaNeeded] ?? 1) - (ORDER[b.visaNeeded] ?? 1)));
+
+const chipsEl = document.getElementById("trackChips");
+const kindChipsEl = document.getElementById("kindChips");
+const noVisaEl = document.getElementById("noVisa");
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+const noMandarinEl = document.getElementById("noMandarin");
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+TRACKS.forEach(t => {
+  const b = el("button", "chip", t);
+  b.type = "button";
+  b.id = "chip-" + t.toLowerCase().replace(/[^a-z]+/g, "-");
+  b.setAttribute("aria-pressed", t === activeTrack ? "true" : "false");
+  b.addEventListener("click", () => { activeTrack = t; render(); });
+  chipsEl.appendChild(b);
+});
+
+KINDS.forEach(k => {
+  const b = el("button", "chip", KIND_LABEL[k]);
+  b.type = "button";
+  b.dataset.kind = k;
+  b.setAttribute("aria-pressed", k === activeKind ? "true" : "false");
+  b.addEventListener("click", () => { activeKind = k; render(); });
+  kindChipsEl.appendChild(b);
+});
+
+function render() {
+  chipsEl.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.textContent === activeTrack ? "true" : "false"));
+  kindChipsEl.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.kind === activeKind ? "true" : "false"));
+  const rows = ROLES.filter(r =>
+    (activeTrack === "All" || r.track === activeTrack) &&
+    (activeKind === "All" || r.kind === activeKind) &&
+    !(noMandarinEl.checked && r.mandarin) &&
+    !(noVisaEl.checked && r.visaNeeded !== "no")
+  );
+  countEl.textContent = rows.length + (rows.length === 1 ? " role" : " roles") + " shown of " + ROLES.length;
+  listEl.replaceChildren();
+  if (!rows.length) {
+    listEl.appendChild(el("p", "empty", "No open roles like this right now. The list is checked every day."));
+    return;
+  }
+  rows.forEach(r => {
+    const card = el("article", "card");
+    const top = el("div", "card-top");
+    top.appendChild(el("span", "company", r.company));
+    const pills = el("div", "pills");
+    pills.appendChild(el("span", r.kind === "Web3" ? "pill" : "pill web2", r.kind === "Web3" ? "Web3" : "Web2 skill-builder"));
+    pills.appendChild(el("span", "pill", r.track));
+    pills.appendChild(el("span", r.visaNeeded === "no" ? "pill novisa" : "pill visa", VISA_LABEL[r.visaNeeded] || "Visa not stated"));
+    if (r.stretch) pills.appendChild(el("span", "pill stretch", "Stretch"));
+    top.appendChild(pills);
+    card.appendChild(top);
+    card.appendChild(el("h2", null, r.title));
+    const dl = el("dl", "facts");
+    [["Where", r.where], ["Visa", r.visa || "Not stated"], ["Time", r.commitment], ["Who", r.who], ["Language", r.lang]].forEach(([k, v]) => {
+      dl.appendChild(el("dt", null, k));
+      dl.appendChild(el("dd", null, v));
+    });
+    card.appendChild(dl);
+    const note = el("p", "note");
+    note.appendChild(el("b", null, "Note: "));
+    note.appendChild(document.createTextNode(r.note));
+    card.appendChild(note);
+    const a = el("a", "apply", "Apply on official site ↗");
+    a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+    card.appendChild(a);
+    listEl.appendChild(card);
+  });
+}
+
+noMandarinEl.addEventListener("change", render);
+noVisaEl.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
+
