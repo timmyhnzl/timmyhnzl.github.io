@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your personal money buddy. For learning, not financial advice.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1113);--ink:light-dark(#35101a,#fbeee8);--sun:light-dark(#ffcf3d,#4b3603);--red:light-dark(#d42a3c,#e04a58);--deep:light-dark(#98142a,#5e0f1d);--soft:light-dark(#fff1c4,#33260c);--line:light-dark(#35101a,#c9a99f);--blue:light-dark(#174a86,#12325a);--field:light-dark(#fff,#2a1b1e)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111a16);--ink:light-dark(#14271f,#f6f0e0);--sun:light-dark(#0f4438,#0b3229);--red:light-dark(#d42a3c,#e04a58);--deep:light-dark(#0f4438,#1c6a57);--soft:light-dark(#f8eed6,#26332c);--line:light-dark(#14271f,#a9bdb3);--blue:light-dark(#0f4438,#1c6a57);--field:light-dark(#fff,#1b2a23)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -137,7 +137,7 @@ body[data-loc=id] .ox,body[data-loc=x] .oi{display:none!important}
 <div id="tip"></div>
 <p class="paid" id="paid"></p>
 <div id="bars"></div>
-<div class="key"><span style="--k:#174a86" data-id="Duit kamu sendiri">Your own money</span><span style="--k:#2f8f4e" data-id="Untung">Gain</span><span style="--k:#c02c40" data-id="Rugi">Loss</span></div>
+<div class="key"><span style="--k:#1d6b57" data-id="Duit kamu sendiri">Your own money</span><span style="--k:#f2a900" data-id="Untung">Gain</span><span style="--k:#c02c40" data-id="Rugi">Loss</span></div>
 <div id="ctl"><label for="yr" id="yl" style="font-weight:600"></label><input type="range" id="yr" min="0" max="100" value="100" step="any"></div>
 <div id="hit"></div>
 <div id="risk"><b data-id="Risikonya apa?">What can go wrong?</b><p id="bad"></p></div>
@@ -179,8 +179,17 @@ body[data-loc=id] .ox,body[data-loc=x] .oi{display:none!important}
 <p data-id="Ini buat belajar, bukan nasihat keuangan berizin, dan bukan punya bank atau lembaga pemerintah mana pun. Nabu nggak akan pernah minta kamu kirim uang.">This is a learning tool, not licensed financial advice, and it isn’t run by any bank or government body. Nabu never asks you to send money.</p>
 <p class="oi" data-id="Kontak dan aturan LPS dicek 22 Desember 2026. Sumber: OJK, IASC, Kontan, Bisnis Indonesia.">Contacts and LPS rules checked on 22 December 2026. Sources: OJK, IASC, Kontan, Bisnis Indonesia.</p></details>
 </div></footer>
+<style>/* deep green theme */
+#top,#quiz,body[data-view=home] #top{color:#fff8e6}.gr{border-top-color:light-dark(#0a3129,#061f19)}
+.cols button{--c:#f3e6c8;--t:#fffaf0;color:#14271f}.cols button:last-child::after{background:#cdb98d}.cols .done{--c:#d9c79c;--t:#efe3c4}.cols .now{--c:#ffcf3d;--t:#ffe99a}.cols .now:last-child::after{background:#d9a21c}
+#hi{color:#14271f}.gr .main,.pick3 button,#quiz .main{background:#ffcf3d;border-color:#ffcf3d;color:#14271f}.gr .main:hover,.pick3 button:hover,#quiz .main:hover{background:#ffdc6e}
+#quiz input,#quiz .ch button{color:var(--ink);border-color:transparent}#quiz .ch button{background:var(--field)}#quiz .ch button[aria-pressed=true]{background:#ffcf3d;color:#14271f}#art svg{background:#fbf1dc;border-radius:50%;padding:20px;width:120px!important;height:120px!important}.trk i{background:#ffcf3d}.trk{background:#ffffff33}#quiz :focus-visible,#top :focus-visible{outline-color:#fff}
+.ch button[aria-pressed=true],#as button[aria-pressed=true]{background:var(--deep);border-color:var(--deep)}.own{background:#1d6b57}#vv.ok{background:#0f4438}#vv.wait{background:#ffcf3d;color:#14271f}#vv.wait .main{background:#0f4438;border-color:#0f4438}.jars .pick b{color:light-dark(#8a5a00,#ffcf3d)}.jars .pick .jar{border-color:light-dark(#d99a00,#ffcf3d)}
+nav{background:light-dark(#082a23,#061a15)}nav a[aria-current]{background:#ffcf3d;color:#14271f}dialog::backdrop{background:#082a23b3}#acts li:first-child,#tip{color:#14271f}
+.wa{background:#fbf1dc;color:#1c0d10}.rc>div{background:#fff}.rc{filter:drop-shadow(0 3px 0 #dcc89a)}.wb{background:#7d1b2b}.wd{background:#0f4438;color:#fff8e6}.up{background:#f2a900}#quiz .rp::before{color:var(--ink)}
+</style>
 <nav aria-label="Menu"><a href="#home" data-id="Awal">Home</a><a href="#plan" data-id="Rencana">Plan</a><a href="#try" data-id="Simulasi">Try it</a><a href="#report" data-id="Kena tipu?">Scam help</a></nav>
 <dialog id="cd" aria-labelledby="cdh"><div class="dh"><div class="row"><h2 id="cdh" data-id="Pilih mata uang">Choose currency</h2><button type="button" id="cx" data-id="Tutup">Close</button></div><input type="text" id="cs" autocomplete="off" data-l="1"><p class="small" style="margin:10px 0 0" data-id="Kalau ganti, angka yang udah diisi bakal dihapus. Nggak ada konversi kurs.">Changing this clears the amounts you’ve typed. Nothing is converted.</p></div><div id="cl"></div></dialog>
-<script src="nabu-7580a627.js"></script>
+<script src="nabu-ad772cbb.js"></script>
 </body>
 </html>
