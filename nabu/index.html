@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nabu</title>
+<meta name="description" content="Your personal money buddy. Find your first step, try a simulation and check suspicious offers. For learning, not financial advice.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Nabu">
+<meta property="og:description" content="Your personal money buddy. For learning, not financial advice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111a16);--ink:light-dark(#14271f,#f6f0e0);--sun:light-dark(#0f4438,#0b3229);--red:light-dark(#d42a3c,#e04a58);--deep:light-dark(#0f4438,#1c6a57);--soft:light-dark(#f8eed6,#26332c);--line:light-dark(#14271f,#a9bdb3);--blue:light-dark(#0f4438,#1c6a57);--field:light-dark(#fff,#1b2a23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(27px,4.4vw,38px)}h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 12px;max-width:64ch}a{color:inherit;font-weight:600}
+button,input,textarea{font:inherit;font-size:17px;color:inherit}
+button,.btn{min-height:46px;padding:9px 18px;border:2px solid currentColor;border-radius:10px;background:none;font-weight:600;cursor:pointer;display:inline-block;text-decoration:none}
+.main{background:var(--deep);color:#fff;border-color:var(--deep)}
+input[type=text],textarea{width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+:focus-visible{outline:3px solid #2f7de0;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.small{font-size:14px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.fl{display:inline-block;width:28px;height:21px;border-radius:3px;box-shadow:0 0 0 1px #0003;vertical-align:-4px;background:#eee}</style>
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800}.brand{font-size:28px;line-height:1.1;letter-spacing:-.02em;text-decoration:none;font-weight:800}.brand small{display:block;font-size:14px;font-weight:600;letter-spacing:0;margin-top:3px;text-wrap:balance}
+.tools{display:flex;gap:8px;flex:none}#lang,#cyb{font-size:15px;padding:7px 11px;white-space:nowrap;line-height:1.2}#top,#quiz{background:var(--sun)}#top{padding-block:22px 0}.hero{display:flex;flex-direction:column;flex:1;margin-top:20px}body[data-view=quiz] #top{padding-bottom:6px}body:not([data-view=home]) .hero{display:none}body:not([data-view=home]) #top{padding-bottom:18px}
+.big{display:block;width:100%;min-height:60px;font-size:19px;margin-bottom:10px;text-align:center;padding-top:13px}
+body[data-view=home] #top{background:var(--sun);color:var(--ink);padding:22px 0 0;overflow:clip}body[data-view=home] #top>.in{max-width:none;min-height:calc(100svh - 134px);display:flex;flex-direction:column}body[data-view=home] #top .bar{width:100%;max-width:1152px;margin:0 auto;padding:0 16px;position:relative;z-index:3}
+#hh{position:relative;z-index:3;text-align:center;font-size:clamp(33px,8.800vw,56px);padding:0 16px;margin:0 auto;max-width:15em}
+.stage{position:relative;flex:1;display:flex;align-items:flex-end;min-height:330px}#hi{position:absolute;z-index:10;left:max(16px,calc(50% - 344px));bottom:calc(var(--nh,120px) + 92px + var(--b,0px));width:max-content;max-width:min(58%,300px);margin:0;background:#fff;color:#35101a;border-radius:18px 18px 18px 4px;padding:11px 15px;font-weight:600;font-size:16px;line-height:1.35}#hi.r{border-radius:18px 18px 4px 18px}
+.cols{position:relative;width:100%;max-width:720px;margin:0 auto;padding:0 18px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}.cols button{--c:#b8233a;--t:#ff9d8f;position:relative;z-index:var(--i);display:block;width:100%;height:calc(66px + (var(--i) - 1)*30px);padding:0;border:0;border-radius:0;background:var(--c);box-shadow:inset 2px 0 0 #00000026;color:#fff;font-size:14px;line-height:1.2;font-weight:800;text-align:center}
+.cols button::before{content:"";position:absolute;left:0;bottom:calc(100% - .5px);width:calc(100% + 18px);height:18px;background:var(--t);clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}.cols button:last-child::after{content:"";position:absolute;left:calc(100% - .5px);top:-18px;bottom:0;width:18px;background:#741022;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%)}
+.cols button>span{position:absolute;left:1px;right:1px;top:13px;display:block}.cols small{display:block;font-weight:600;font-size:13px;margin-top:4px}.cols .done{--c:#8a1529;--t:#d9786f}.cols .now{--c:#174a86;--t:#9cc3f0}.cols .now:last-child::after{background:#0f3563}.cols button[aria-pressed=true]>span b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.cols .body{position:absolute;z-index:9;left:calc(50% + 9px);bottom:calc(100% + 4px);width:calc(var(--nh,120px)*.92);height:var(--nh,120px);margin-left:calc(var(--nh,120px)*-.4);pointer-events:none;animation:land .5s cubic-bezier(.3,1.4,.5,1)}.cols button:last-child .body{margin-left:calc(var(--nh,120px)*-.54)}.nb{border-radius:50%}.bob{animation:bob 2.800s ease-in-out infinite}@keyframes bob{50%{transform:translateY(2.500px)}}.ey{transform-origin:51px 54px;animation:blink 4.500s infinite}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}@keyframes land{from{transform:translate(-30px,26px)}}
+.gr{position:relative;z-index:5;border-top:8px solid light-dark(#e0a51d,#2f2202);padding:18px max(16px,calc(50vw - 344px)) 12px}.gr .small{text-align:center;margin:0 auto}.gr .big{margin:0 0 10px;padding:13px}.pick3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:10px}.pick3 button{min-height:62px;padding:8px 4px;background:#98142a;border-color:#98142a;color:#fff;font-size:17px;line-height:1.2}.gr .small{padding-bottom:2px}@media(max-height:700px){#top{--nh:104px}.hero{margin-top:8px!important}#hh{font-size:29px}.stage{min-height:282px}.gr{padding-top:12px}.pick3 button{min-height:54px;font-size:16px}#hi{font-size:15px;padding:8px 13px}}.pick3 button:hover,.gr .main:hover{background:#7d0f22}
+.sug{display:flex;align-items:center;gap:12px;margin-bottom:8px}.sug svg{width:54px;height:54px;display:block}
+.hi>div,.sug>div{flex:none}dialog{width:min(480px,calc(100vw - 24px));height:min(640px,calc(100dvh - 40px));padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#35101aa8}dialog[open]{display:flex;flex-direction:column}.dh{padding:18px 18px 10px}.dh h2{font-size:26px;margin:0}.dh .row{justify-content:space-between;margin-bottom:12px;flex-wrap:nowrap}#cl{overflow-y:auto;flex:1;padding:0 10px 14px;overscroll-behavior:contain}#cl button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;border-radius:10px;text-align:left;padding:9px 8px;font-weight:400}#cl button[aria-pressed=true]{background:var(--soft);font-weight:600}#cl small{display:block;font-size:13px;opacity:.8}#cl p{padding:10px 8px;margin:0}
+body[data-loc=id] .ox,body[data-loc=x] .oi{display:none!important}
+.view{max-width:720px;margin:auto}details{margin:14px 0}summary{cursor:pointer;font-weight:600;padding:11px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px}details p{margin-top:4px}
+</style>
+<header class="band" id="top"><div class="in">
+<div class="bar"><a class="brand" href="#home">Nabu<small data-id="Temen kamu buat ngatur duit">Your personal money buddy</small></a><div class="tools"><button id="cyb" type="button"></button><button id="lang" type="button"></button></div></div>
+<div class="hero"><h1 id="hh"></h1>
+<div class="stage"><p id="hi" aria-live="polite"></p><div class="cols" id="cols"></div></div>
+<div class="gr"><div class="pick3" id="mood"></div><button class="main big" type="button" id="begin"></button><p class="small" data-id="Buat belajar, bukan nasihat keuangan.">For learning, not financial advice.</p></div></div>
+</div></header>
+<main>
+<style>#whys{color:#1c0d10}#whys h2,#whys h3{font-size:clamp(30px,7.400vw,46px);line-height:1.04;margin:0;max-width:13em}#whys .in{max-width:960px}#whys p{margin:0}
+.wa{background:#1f5fae;color:#fff;padding:34px max(5vw,16px) 46px}.wa .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 40px;align-items:center}.wa h2{grid-column:1/-1}.wc{width:min(100%,270px);margin:auto;display:block;overflow:visible}.ph{animation:sink 2.600s ease-in-out infinite;transform-origin:120px 120px}@keyframes sink{50%{transform:translateY(7px) rotate(-3deg)}}
+.rc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rc>div{background:#fff;color:#1c0d10;font:600 15px/1.3 ui-monospace,Menlo,Consolas,monospace;padding:16px 12px 26px;transform:rotate(-2.500deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),90% 100%,80% calc(100% - 9px),70% 100%,60% calc(100% - 9px),50% 100%,40% calc(100% - 9px),30% 100%,20% calc(100% - 9px),10% 100%,0 calc(100% - 9px))}.rc>div+div{transform:rotate(2deg) translateY(12px)}.rc strong{display:block;font:800 17px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:10px;border-bottom:2px dashed #1c0d10}.rc i{font-style:normal}.rc span{display:flex;justify-content:space-between;gap:6px;margin-top:8px}.rc em{display:block;font:800 18px/1.15 "Plus Jakarta Sans",system-ui,sans-serif;margin-top:12px;padding-top:10px;border-top:2px dashed #1c0d10;color:#b3182f}.rc>div+div em{color:#0a6b3c}.wa .so{grid-column:1/-1;font-size:19px;font-weight:600}
+.wb{background:#0e6f64;color:#fff}.aw{height:46px;background:repeating-linear-gradient(90deg,#d42a3c 0 34px,#fff 34px 68px);-webkit-mask:radial-gradient(17px at 17px 29px,#000 98%,#0000) 0 0/34px 100%,linear-gradient(#000 0 0) 0 0/100% 29px no-repeat;mask:radial-gradient(17px at 17px 29px,#000 98%,#0000) 0 0/34px 100%,linear-gradient(#000 0 0) 0 0/100% 29px no-repeat}
+.wb .in{padding:22px max(5vw,16px) 0;position:relative}.bd{display:inline-block;background:#fff7dc;color:#1c0d10;border:4px solid #6b3a1c;padding:7px 14px;font-weight:800;font-size:18px;transform:rotate(-1.500deg);margin:16px 0 14px!important}.bw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px;max-width:620px;margin:auto}.bw svg{display:block;width:100%;overflow:visible}.bw .b{transition:transform .35s,opacity .35s}.bw .x .b{transform:translateY(-14px);opacity:0}.bw .g{opacity:0;transition:opacity .35s}.bw .x .g{opacity:1}
+.ct{background:#a4632f;border-top:9px solid #c98144;padding:18px max(5vw,16px) 30px}.ct .in{padding:0;max-width:620px}.ct label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;font-size:20px}.ct input{width:100%;height:44px;margin:4px 0 6px;accent-color:#ffcf3d}.ct .small{margin-top:8px!important}.wd{background:#ffcf3d;padding:38px max(5vw,16px) 44px}.wd p{font-size:19px;margin-top:10px!important}
+@media(max-width:760px){.wa .in{grid-template-columns:minmax(0,1fr)}.wc{width:190px}}</style>
+<section id="whys" data-view="home">
+<div class="wa"><div class="in"><h2 data-id="HP kamu nyemplung ke toilet.">Your phone fell in the toilet.</h2><svg class="wc" viewBox="0 0 240 236" aria-hidden="true"><g stroke="#1c0d10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M46 12h148q8 0 8 8l-6 70H44l-6-70q0-8 8-8z" fill="#fff"/><path d="M34 6h172v14H34z" fill="#e6edf5"/><path d="M58 36h22" stroke-width="7"/><path d="M84 176q2 30-10 52h94q-14-22-12-52z" fill="#e6edf5"/><path d="M22 116q4 62 98 66 94-4 98-66z" fill="#fff"/><ellipse cx="120" cy="114" rx="100" ry="26" fill="#fff"/><ellipse cx="120" cy="115" rx="78" ry="17" fill="#7cc4ef"/><g class="ph"><g transform="rotate(17 124 76)"><rect x="97" y="22" width="56" height="102" rx="9" fill="#1c0d10"/><rect x="103" y="32" width="44" height="80" rx="2" fill="#ffcf3d" stroke="none"/><path d="m147 40-17 15 8 12-20 10 9 14-24 12M130 55l-27-8M118 77l-15-4" fill="none" stroke-width="2.500"/></g></g><path d="M70 116q50 15 104-2 6 2 22 1-6 16-76 17-68-1-77-16 14 1 27 0z" fill="#7cc4ef" stroke="none"/><path d="M66 100q-10-16-4-30 14 10 14 26M178 98q14-14 12-30-16 8-20 24M84 92q-4-9 1-17M166 74q7-7 6-16" fill="#b9e3fb"/></g></svg>
+<div class="rc"><div><strong data-id="Nggak ada tabungan">No savings</strong><span><i data-id="Servis">Repair</i><b data-id="ngutang">borrow</b></span><span><i data-id="Bunga">Interest</i><b>+</b></span><span><i data-id="Denda">Late fee</i><b>+</b></span><em data-id="Masih nyicil">Still paying</em></div><div><strong data-id="Ada tabungan">Some savings</strong><span><i data-id="Servis">Repair</i><b data-id="lunas">paid</b></span><span><i data-id="Bunga">Interest</i><b>0</b></span><span><i data-id="Denda">Late fee</i><b>0</b></span><em data-id="Beres">All done</em></div></div>
+<p class="so" data-id="Makanya nabung: biar satu hari sial nggak jadi utang.">That’s why you save: so one bad day doesn’t turn into debt.</p></div></div>
+<div class="wb"><div class="aw"></div><div class="in"><h3 data-id="Duitnya sama. Minya makin dikit.">Same money. Fewer noodles.</h3><p class="bd" id="bd"></p><div class="bw" id="bw" aria-hidden="true"></div></div>
+<div class="ct"><div class="in"><label for="wy"><span id="wyl"></span><span id="wyn"></span></label><input type="range" id="wy" min="0" max="20" value="0"><p data-id="Harga naik terus, walau duitmu diam. Makanya orang investasi: biar duitnya ada peluang ngejar harga. Tapi nilainya bisa turun juga.">Prices climb while your money sits still. That’s why people invest: it gives money a chance to keep up. It can also lose value.</p><p class="small" data-id="Contoh, kalau harga naik 3% per tahun.">Example, if prices rise 3% a year.</p></div></div></div>
+<div class="wd"><div class="in"><h3 data-id="Nabung dulu. Baru investasi.">Save first. Then invest.</h3><p data-id="Investasi cuma pakai duit yang nggak bakal kepakai bertahun-tahun.">Only invest money you won’t need for years.</p></div></div>
+</section>
+<style>
+#quiz{padding-top:8px;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px)}#quiz .view{max-width:600px}#quiz h2{font-size:clamp(28px,5.4vw,40px);margin:8px 0 18px}#art{margin-top:18px}#art svg{display:block;width:104px;height:104px}#quiz h2:focus{outline:0}
+.pg{display:flex;align-items:center;gap:12px}.pg button{border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}.trk{flex:1;height:12px;border-radius:6px;background:light-dark(#fff,#2a1b1e);overflow:hidden}.trk i{display:block;height:100%;background:var(--deep);border-radius:6px;transition:width .25s}
+.rp{position:relative}.rp::before{content:attr(data-s);position:absolute;left:16px;top:17px;font-weight:600;font-size:20px}#quiz input[type=text]{min-height:64px;font-size:24px;font-weight:600}.rp input{padding-left:56px!important}
+.ch{display:grid;gap:10px;margin:14px 0}.ch.two{grid-template-columns:repeat(2,minmax(0,1fr))}.ch button{background:var(--field);color:var(--ink);border-color:var(--ink);min-height:58px;font-size:18px;line-height:1.25}.ch.one button{text-align:left}.ch button[aria-pressed=true]{background:#174a86;color:#fff;border-color:#174a86}
+#err{font-weight:600;min-height:1.6em;margin:8px 0 0}
+</style>
+<section class="band" id="quiz" data-view="quiz" hidden><form class="view" id="qf" novalidate>
+<div class="pg"><button type="button" id="back" data-id="Kembali">Back</button><div class="trk" id="trk" role="progressbar" aria-valuemin="0"><i></i></div><button type="button" id="exit" data-id="Tutup">Close</button></div>
+<div id="art"></div>
+<div data-p="q1"><h2 tabindex="-1" id="h-q1" data-id="Pemasukan per bulan?">Money coming in each month?</h2><div class="rp"><input type="text" inputmode="numeric" id="inc" autocomplete="off" aria-labelledby="h-q1"></div><div class="ch two" data-chips="inc"></div><details><summary data-id="Tiap bulan beda-beda">It’s different every month</summary><p data-id="Pakai rata-rata 3 bulan terakhir. Kira-kira aja nggak apa-apa.">Use your average from the last 3 months. A rough number is fine.</p></details></div>
+<div data-p="q2"><h2 tabindex="-1" id="h-q2" data-id="Pengeluaran per bulan?">Money going out each month?</h2><div class="rp"><input type="text" inputmode="numeric" id="exp" autocomplete="off" aria-labelledby="h-q2"></div><div class="ch two" data-chips="exp"></div><details><summary data-id="Yang dihitung apa aja?">What should I count?</summary><p data-id="Makan, tempat tinggal, transportasi, tagihan, cicilan, dan uang buat keluarga.">Food, housing, transport, bills, instalments and money you give to family.</p></details></div>
+<div data-p="q3"><h2 tabindex="-1" id="h-q3" data-id="Tabungan yang bisa diambil sekarang?">Savings you can use now?</h2><div class="rp"><input type="text" inputmode="numeric" id="sav" autocomplete="off" aria-labelledby="h-q3"></div><div class="ch two" data-chips="sav"></div><details><summary data-id="Yang dihitung apa aja?">What should I count?</summary><p data-id="Uang tunai, saldo bank, dan e-wallet. Deposito yang masih terkunci dan investasi nggak dihitung.">Cash, bank and e-wallet money. Leave out deposits you can’t open yet and investments.</p></details></div>
+<div data-p="q4"><h2 tabindex="-1" id="h-q4" data-id="Utang pinjol, kartu kredit, atau paylater?">Loan app, credit card or paylater debt?</h2><div class="rp"><input type="text" inputmode="numeric" id="debt" autocomplete="off" aria-labelledby="h-q4"></div><div class="ch two" data-chips="debt"></div><details><summary data-id="Kenapa cuma itu?">Why only these?</summary><p data-id="Biasanya bunganya paling gede, jadi diberesin duluan. KPR nggak usah dihitung.">These usually have the highest interest, so they come first. Leave out home loans.</p></details></div>
+<div data-p="q5"><h2 tabindex="-1" data-id="Gaji nggak tetap, atau nanggung keluarga?">Unsteady income, or family to support?</h2><div class="ch one" data-pick="dep"></div><details><summary data-id="Kenapa ditanya?">Why ask?</summary><p data-id="Kalau iya, dana daruratnya lebih aman 6 bulan, bukan 3 bulan.">If yes, a safety fund of 6 months is safer than 3.</p></details></div>
+<div data-p="g1"><h2 tabindex="-1" data-id="Duitnya buat apa?">What is the money for?</h2><div class="ch one" data-pick="goal"></div><div id="ow" hidden><label for="other" style="font-weight:600" data-id="Buat apa?">What is it for?</label><input type="text" id="other" maxlength="60" autocomplete="off"></div></div>
+<div data-p="g2"><h2 tabindex="-1" id="h-g2" data-id="Butuh berapa?">How much do you need?</h2><div class="rp"><input type="text" inputmode="numeric" id="target" autocomplete="off" aria-labelledby="h-g2"></div><div class="ch two" data-chips="target"></div></div>
+<div data-p="g3"><h2 tabindex="-1" id="h-g3" data-id="Berapa tahun lagi?">In how many years?</h2><input type="text" inputmode="numeric" id="years" autocomplete="off" aria-labelledby="h-g3"><div class="ch two" data-chips="years"></div></div>
+<div data-p="g4"><h2 tabindex="-1" id="h-g4" data-id="Bisa nabung berapa per bulan?">How much can you add a month?</h2><div class="rp"><input type="text" inputmode="numeric" id="monthly" autocomplete="off" aria-labelledby="h-g4"></div><div class="ch two" data-chips="monthly"></div></div>
+<div data-p="g5"><h2 tabindex="-1" data-id="Duitmu Rp10 juta turun jadi Rp7 juta. Kamu…">Your Rp10 million drops to Rp7 million. You…</h2><div class="ch one" data-pick="tol"></div></div>
+<div data-p="g6"><h2 tabindex="-1" data-id="Kalau sebagian hilang, hidup sehari-hari…">Losing part of it would hit daily life…</h2><div class="ch one" data-pick="cap"></div></div>
+<div data-p="scam"><h2 tabindex="-1" id="sq"></h2><div class="ch one" id="sa"></div></div>
+<p id="err" role="alert"></p>
+<button class="main big" id="next" data-id="Lanjut">Next</button>
+</form></section>
+
+<style>
+.view h2:focus{outline:0}body:not([data-view=quiz]) main{padding-bottom:20px}
+#steps{display:flex;gap:6px;margin-bottom:10px}#steps i{flex:1;height:8px;border-radius:4px;background:light-dark(#eadfce,#4a3a35)}#steps i.d{background:var(--deep)}#steps i.n{background:#f2a900}
+#rt{font-size:clamp(31px,7.4vw,48px);margin:2px 0 22px}.eye{font-weight:600;margin:0}
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;text-align:center}.jars b{display:block;font-size:clamp(17px,4.6vw,24px);line-height:1.15;margin-top:8px}.jars span{font-size:15px}
+.jar{position:relative;height:150px;border:3px solid var(--line);border-top:0;border-radius:6px 6px 20px 20px;overflow:hidden;background:var(--field)}.jar::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:3px;background:var(--line)}
+.jar i{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:repeating-linear-gradient(0deg,var(--c) 0 11px,var(--c2) 11px 14px);animation:fill 1s cubic-bezier(.2,.8,.3,1) both}.jars div:nth-child(2) .jar i{animation-delay:.25s}.jars div:nth-child(3) .jar i{animation-delay:.5s}body.still .jar i,body.still .goalbar i{animation:none}@keyframes fill{from{height:0}}
+.jars .pick b{color:light-dark(#98142a,#ff9aa5)}.jars .pick .jar{border-color:light-dark(#98142a,#ff9aa5);border-width:4px;border-top:0}
+#sh{display:block;width:100%;height:44px;accent-color:var(--deep);margin:14px 0 0}.ends{display:flex;justify-content:space-between;font-size:14px}
+.goalbar{margin:26px 0}.goalbar .t{height:26px;border-radius:13px;background:light-dark(#f3e7d3,#33260c);overflow:hidden;margin:8px 0}.goalbar .t i{display:block;height:100%;border-radius:13px;background:#f2a900;animation:grow 1s .4s both}@keyframes grow{from{width:0}}.goalbar .ends b{font-size:16px}
+#acts{list-style:none;padding:0;margin:12px 0 22px;display:grid;gap:10px}#acts li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:13px 16px;border-radius:14px;background:var(--soft);font-weight:600;font-size:18px;line-height:1.3}#acts li:first-child{background:#ffcf3d;color:#35101a}#acts svg{width:52px;height:52px;display:block}
+</style>
+<section class="band" data-view="plan" hidden><div class="view">
+<div id="steps" role="img"></div>
+<div class="sug"><div id="face2"></div><p class="eye" id="eye"></p></div>
+<h2 id="rt" tabindex="-1"></h2>
+<div class="jars" id="jars"></div>
+<div id="shw"><input type="range" id="sh" min="50" max="100" step="10" data-l="1"><div class="ends"><span data-id="Lebih santai">More for fun</span><span data-id="Lebih cepat">Get there faster</span></div></div>
+<div class="goalbar" id="bar" hidden></div>
+<h3 style="margin-top:28px" data-id="Yang perlu kamu lakukan">What to do</h3>
+<ol id="acts"></ol>
+<button class="main big" type="button" id="toGoal"></button>
+<details><summary data-id="Kenapa begini?">Why this plan?</summary><p id="why"></p><p data-id="Pembagian 80/20 cuma titik awal. Geser sesuai kebutuhan kamu.">The 80/20 split is only a starting point. Move the slider to suit you.</p></details>
+<div class="row"><button type="button" id="copyPlan" data-id="Salin rencana">Copy plan</button><a class="btn" href="#q1" data-id="Ubah jawaban">Change answers</a></div>
+<p class="small" style="margin-top:18px"><span data-id="Cuma disimpan di perangkat ini.">Saved only on this device.</span> <a href="#home" id="wipe" data-id="Hapus jawaban">Clear answers</a></p>
+</div></section>
+
+<style>
+#as{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 12px}#as button{text-align:left;line-height:1.25;min-height:62px}#as small{display:block;font-weight:400;font-size:13px}#as button[aria-pressed=true]{background:#174a86;color:#fff;border-color:#174a86}
+#tip{background:#ffcf3d;color:#35101a;border-radius:14px;padding:14px 18px;font-size:19px;font-weight:600;line-height:1.35;margin:16px 0}#tip small{display:block;font-size:14px;font-weight:400;margin-top:4px}#info b{display:block}.mt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:12px;font-weight:600}.mt .t{grid-column:1/-1;height:16px;border-radius:8px;background:light-dark(#f3e7d3,#33260c);overflow:hidden}.mt i{display:block;height:100%}#risk{background:var(--soft);border-radius:14px;padding:14px 18px}#risk p{margin:0}
+#yr{display:block;width:100%;height:44px;accent-color:var(--deep);margin:0}#ctl{margin:14px 0 22px}
+.paid{font-size:18px;font-weight:600;margin:22px 0 14px}.rb{margin-bottom:18px}.rb div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.rb b{font-size:22px}.rb .t{display:flex;height:34px;border-radius:8px;overflow:hidden;background:light-dark(#f6efe2,#2c2119);margin:5px 0 3px}.rb .t i{display:block;height:100%}.own{background:#174a86}.up{background:#2f8f4e}.down{background:repeating-linear-gradient(45deg,#c02c40 0 7px,#e79aa3 7px 14px)}.rb .g{font-weight:600;font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:8px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--k)}
+.f{margin-bottom:14px}.f label{font-weight:600;display:block;margin-bottom:4px}
+</style>
+<section class="band" data-view="try" hidden><div class="view">
+<h2 tabindex="-1" data-id="Duitnya mau ditaruh di mana?">Where could you put it?</h2>
+<p id="lw"></p>
+<div id="as"></div><button type="button" id="risky" style="margin-bottom:26px"></button>
+<h3 id="st"></h3>
+<p id="what"></p>
+<div id="tip"></div>
+<p class="paid" id="paid"></p>
+<div id="bars"></div>
+<div class="key"><span style="--k:#1d6b57" data-id="Duit kamu sendiri">Your own money</span><span style="--k:#f2a900" data-id="Untung">Gain</span><span style="--k:#c02c40" data-id="Rugi">Loss</span></div>
+<div id="ctl"><label for="yr" id="yl" style="font-weight:600"></label><input type="range" id="yr" min="0" max="100" value="100" step="any"></div>
+<div id="hit"></div>
+<div id="risk"><b data-id="Risikonya apa?">What can go wrong?</b><p id="bad"></p></div>
+<p class="small" style="margin-top:14px" data-id="<b>Latihan, bukan ramalan.</b> Hasil asli bisa lebih jelek dari ini."><b>Practice, not a prediction.</b> Real results can be worse than this.</p>
+<details><summary data-id="Jelasin lagi dong">Tell me more</summary><div id="info"></div><p id="infl"></p><p class="small" data-id="Hasil rata-rata dan naik turunnya cuma perkiraan bulat dari kami, sama buat semua mata uang, belum dipotong biaya dan sebagian pajak. “Kalau jelek” dan “Kalau bagus” itu batas 10% hasil terendah dan tertinggi.">Average returns and ups and downs are our own round assumptions, the same for every currency, before fees and some taxes. “If it goes badly” and “If it goes well” mark the lowest and highest 10% of results.</p></details>
+<details><summary data-id="Ubah angkanya">Change the numbers</summary>
+<div class="f"><label for="start" data-id="Duit yang sudah ada">Money you already have</label><input type="text" inputmode="numeric" id="start" autocomplete="off"></div>
+<div class="f"><label for="rate" data-id="Perkiraan hasil rata-rata, % per tahun">Assumed average return, % a year</label><input type="text" inputmode="decimal" id="rate" autocomplete="off"></div>
+<a class="btn" href="#g1" data-id="Ubah tujuan">Change my goal</a></details>
+<details><summary data-id="Duit di bank aman nggak?">Is bank money protected?</summary><p class="ox" data-id="Banyak negara menjamin simpanan di bank sampai batas tertentu. Cek batas dan syaratnya di situs resmi penjamin simpanan di negaramu.">Many countries protect bank deposits up to a limit. Check the limit and conditions on your country’s official deposit insurance website.</p><p class="oi" data-id="LPS menjamin sampai Rp2 miliar per nasabah per bank, asalkan simpanannya tercatat di bank, bunganya nggak lebih dari batas LPS, dan kamu nggak merugikan bank. Batas bunganya bisa berubah, jadi cek di <a href='https://lps.go.id'>lps.go.id</a>.">LPS covers up to Rp2 billion per customer per bank if the deposit is recorded by the bank, the interest is not above the LPS limit, and you haven’t harmed the bank. The limit changes, so check <a href="https://lps.go.id">lps.go.id</a>.</p></details>
+</div></section>
+
+<style>#vv{background:var(--deep);color:#fff}#vv.ok{background:#174a86}#vv.wait{background:var(--sun);color:var(--ink)}#vt{font-size:clamp(34px,8vw,54px);line-height:1.05}#vd{font-size:20px}#vv label{font-weight:600;display:block;margin:22px 0 4px}#vv .main{background:#fff;color:#35101a;border-color:#fff}#vv.wait .main{background:var(--deep);color:#fff;border-color:var(--deep)}</style>
+<section class="band" id="vv" data-view="verdict" hidden><div class="view">
+<h2 id="vt" tabindex="-1"></h2><p id="vd"></p>
+<a class="btn big main" href="#report" data-id="Aku udah telanjur bayar">I already paid</a>
+<div class="ox"><h3 style="margin-top:28px" data-id="Cek ke pengawas keuangan negaramu">Check with your country’s regulator</h3><p data-id="Cari sendiri situs resmi pengawas keuangan di negaramu, terus cek izin perusahaannya. Jangan pakai link atau nomor dari yang nawarin.">Find your financial regulator’s official website yourself and look up the company’s licence. Don’t use a link or number from the offer.</p><a class="btn" href="#scam" data-id="Cek yang lain">Check another</a></div>
+<div class="oi"><h3 style="margin-top:28px" data-id="Tanya OJK, gratis dan resmi">Ask OJK, the official regulator</h3>
+<p data-id="Telepon <b>157</b> atau WhatsApp <b>081 157 157 157</b>. Jangan pakai nomor dari yang nawarin.">Call <b>157</b> or WhatsApp <b>081 157 157 157</b>. Don’t use a number from the offer.</p>
+<label for="co" data-id="Nama perusahaan atau aplikasinya">Name of the company or app</label><input type="text" id="co" autocomplete="off">
+<div class="row" style="margin-top:12px"><button type="button" id="copyOjk" data-id="Salin pertanyaan buat OJK">Copy question for OJK</button><a class="btn" href="https://wa.me/6281157157157" data-id="Buka WhatsApp OJK">Open OJK WhatsApp</a><a class="btn" href="#scam" data-id="Cek yang lain">Check another</a></div></div>
+</div></section>
+
+<style>ol.go{padding:0;margin:24px 0;list-style:none;counter-reset:a;display:grid;gap:22px}ol.go li{counter-increment:a;display:grid;grid-template-columns:54px minmax(0,1fr)}ol.go li::before{content:counter(a);font-size:44px;font-weight:800;line-height:1;color:var(--red)}</style>
+<section class="band" data-view="report" hidden><div class="view">
+<h2 tabindex="-1" data-id="Udah telanjur transfer? Buruan lakukan ini">Already sent money? Do this now</h2>
+<p data-id="Ini bukan salah kamu. Makin cepat lapor, makin besar peluang duitnya bisa diblokir.">It’s not your fault. The faster you report, the better the chance of blocking the money.</p>
+<ol class="go">
+<li><div data-id="<h3>Hubungi bank atau e-wallet</h3>Pakai nomor yang ada di kartu atau aplikasi resminya. Minta tolong transfernya diblokir."><h3>Contact your bank or e-wallet</h3>Use the number on your card or in the official app. Ask them to try to block the transfer.</div></li>
+<li class="ox"><div data-id="<h3>Lapor ke pihak resmi</h3>Hubungi polisi atau layanan lapor penipuan resmi di negaramu. Cari nomornya sendiri di situs pemerintah."><h3>Report it</h3>Contact the police or your country’s official scam-reporting service. Find the number yourself on a government website.</div></li>
+<li class="oi"><div data-id="<h3>Lapor ke IASC</h3>Isi formulir di <a href='https://iasc.ojk.go.id'>iasc.ojk.go.id</a>, pusat anti-penipuan resmi. Bingung? Telepon OJK di 157."><h3>Report to IASC</h3>Fill in the form at <a href="https://iasc.ojk.go.id">iasc.ojk.go.id</a>, the official anti-scam centre. Need help? Call OJK on 157.</div></li>
+<li><div data-id="<h3>Simpan semua bukti</h3>Chat, bukti transfer, nomor rekening, dan nomor HP pelaku. Jangan ada yang dihapus."><h3>Keep all the proof</h3>The chat, transfer receipt, account number and phone number. Don’t delete anything.</div></li>
+<li><div data-id="<h3>Amankan akun</h3>Ganti PIN dan password. Kalau ada yang minta bayaran buat balikin duitmu, itu penipuan lagi."><h3>Lock your accounts</h3>Change your PIN and passwords. Anyone who wants a fee to get your money back is a second scam.</div></li>
+</ol><h3 style="margin-top:32px" data-id="Belum transfer, tapi curiga?">Haven’t paid, but something feels off?</h3><a class="btn" href="#scam" data-id="Cek tawarannya dulu">Check the offer first</a></div></section>
+
+</main>
+<style>nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:light-dark(#35101a,#0f090a);color:#fff;padding:0 max(4px,calc(50vw - 330px)) env(safe-area-inset-bottom,0px)}nav a{flex:1;text-align:center;text-decoration:none;padding:16px 2px;font-size:14px;line-height:1.2}nav a[aria-current]{background:#d42a3c;color:#fff}body[data-view=quiz] nav,body[data-view=quiz] footer{display:none}footer{padding-block:20px 90px!important}footer .in{max-width:720px}</style>
+<footer class="band small"><div class="in"><details><summary data-id="Tentang Nabu">About Nabu</summary>
+<p data-id="Ini buat belajar, bukan nasihat keuangan berizin, dan bukan punya bank atau lembaga pemerintah mana pun. Nabu nggak akan pernah minta kamu kirim uang.">This is a learning tool, not licensed financial advice, and it isn’t run by any bank or government body. Nabu never asks you to send money.</p>
+<p class="oi" data-id="Kontak dan aturan LPS dicek 22 Desember 2026. Sumber: OJK, IASC, Kontan, Bisnis Indonesia.">Contacts and LPS rules checked on 22 December 2026. Sources: OJK, IASC, Kontan, Bisnis Indonesia.</p></details>
+</div></footer>
+<style>/* deep green theme */
+#top,#quiz,body[data-view=home] #top{color:#fff8e6}.gr{border-top-color:light-dark(#0a3129,#061f19)}
+.cols button{--c:#f3e6c8;--t:#fffaf0;color:#14271f}.cols button:last-child::after{background:#cdb98d}.cols .done{--c:#d9c79c;--t:#efe3c4}.cols .now{--c:#ffcf3d;--t:#ffe99a}.cols .now:last-child::after{background:#d9a21c}
+#hi{color:#14271f}.gr .main,.pick3 button,#quiz .main{background:#ffcf3d;border-color:#ffcf3d;color:#14271f}.gr .main:hover,.pick3 button:hover,#quiz .main:hover{background:#ffdc6e}
+#quiz input,#quiz .ch button{color:var(--ink);border-color:transparent}#quiz .ch button{background:var(--field)}#quiz .ch button[aria-pressed=true]{background:#ffcf3d;color:#14271f}#art svg{background:#fbf1dc;border-radius:50%;padding:20px;width:120px!important;height:120px!important}.trk i{background:#ffcf3d}.trk{background:#ffffff33}#quiz :focus-visible,#top :focus-visible{outline-color:#fff}
+.ch button[aria-pressed=true],#as button[aria-pressed=true]{background:var(--deep);border-color:var(--deep)}.own{background:#1d6b57}#vv.ok{background:#0f4438}#vv.wait{background:#ffcf3d;color:#14271f}#vv.wait .main{background:#0f4438;border-color:#0f4438}.jars .pick b{color:light-dark(#8a5a00,#ffcf3d)}.jars .pick .jar{border-color:light-dark(#d99a00,#ffcf3d)}
+nav{background:light-dark(#082a23,#061a15)}nav a[aria-current]{background:#ffcf3d;color:#14271f}dialog::backdrop{background:#082a23b3}#acts li:first-child,#tip{color:#14271f}
+.wa{background:#fbf1dc;color:#1c0d10}.rc>div{background:#fff}.rc{filter:drop-shadow(0 3px 0 #dcc89a)}.wb{background:#7d1b2b}.wd{background:#0f4438;color:#fff8e6}.up{background:#f2a900}#quiz .rp::before{color:var(--ink)}
+</style>
+<nav aria-label="Menu"><a href="#home" data-id="Awal">Home</a><a href="#plan" data-id="Rencana">Plan</a><a href="#try" data-id="Simulasi">Try it</a><a href="#report" data-id="Kena tipu?">Scam help</a></nav>
+<dialog id="cd" aria-labelledby="cdh"><div class="dh"><div class="row"><h2 id="cdh" data-id="Pilih mata uang">Choose currency</h2><button type="button" id="cx" data-id="Tutup">Close</button></div><input type="text" id="cs" autocomplete="off" data-l="1"><p class="small" style="margin:10px 0 0" data-id="Kalau ganti, angka yang udah diisi bakal dihapus. Nggak ada konversi kurs.">Changing this clears the amounts you’ve typed. Nothing is converted.</p></div><div id="cl"></div></dialog>
+<script src="nabu-ad772cbb.js"></script>
+</body>
+</html>
