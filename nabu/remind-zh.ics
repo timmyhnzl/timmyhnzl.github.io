@@ -2,6 +2,9 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Nabu//Monthly check-in//EN
 CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nabu
+NAME:Nabu
 BEGIN:VEVENT
 UID:nabu-monthly-zh@timothyhanzell.com
 DTSTAMP:20261224T000000Z
@@ -9,9 +12,8 @@ DTSTART:20270101T190000
 DTEND:20270101T191500
 RRULE:FREQ=MONTHLY;BYMONTHDAY=1
 SUMMARY:Nabu：每月理財檢查
-DESCRIPTION:只要 2 分鐘，這個月存了多少？
+DESCRIPTION:這個月存了多少？從主畫面打開 Nabu。
 URL:https://timothyhanzell.com/nabu/?lang=zh#in
-LOCATION:https://timothyhanzell.com/nabu/?lang=zh#in
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Nabu：每月理財檢查
