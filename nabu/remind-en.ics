@@ -2,6 +2,9 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Nabu//Monthly check-in//EN
 CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nabu
+NAME:Nabu
 BEGIN:VEVENT
 UID:nabu-monthly-en@timothyhanzell.com
 DTSTAMP:20261224T000000Z
@@ -9,9 +12,8 @@ DTSTART:20270101T190000
 DTEND:20270101T191500
 RRULE:FREQ=MONTHLY;BYMONTHDAY=1
 SUMMARY:Nabu: monthly money check-in
-DESCRIPTION:2 minutes. How much did you save this month?
+DESCRIPTION:How much did you save? Open Nabu from your Home Screen.
 URL:https://timothyhanzell.com/nabu/?lang=en#in
-LOCATION:https://timothyhanzell.com/nabu/?lang=en#in
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Nabu: monthly money check-in
