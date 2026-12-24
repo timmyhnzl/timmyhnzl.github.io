@@ -138,6 +138,7 @@ body[data-loc=id] .ox,body[data-loc=x] .oi{display:none!important}
 <div id="as"></div><button type="button" id="risky" style="margin-bottom:26px"></button>
 <h3 id="st"></h3>
 <p id="what"></p>
+<button type="button" id="gj" data-id="Cara mulainya gimana?">How do I start?</button>
 <div id="tip"></div>
 <p class="paid" id="paid"></p>
 <div id="bars"></div>
@@ -145,6 +146,7 @@ body[data-loc=id] .ox,body[data-loc=x] .oi{display:none!important}
 <div id="ctl"><label for="yr" id="yl" style="font-weight:600"></label><input type="range" id="yr" min="0" max="100" value="100" step="any"></div>
 <div id="hit"></div>
 <div id="risk"><b data-id="Risikonya apa?">What can go wrong?</b><p id="bad"></p></div>
+<div id="gd"></div>
 <p class="small" style="margin-top:14px" data-id="<b>Latihan, bukan ramalan.</b> Hasil asli bisa lebih jelek dari ini."><b>Practice, not a prediction.</b> Real results can be worse than this.</p>
 <details><summary data-id="Jelasin lagi dong">Tell me more</summary><div id="info"></div><p id="infl"></p><p class="small" data-id="Hasil rata-rata dan naik turunnya cuma perkiraan bulat dari kami, sama buat semua mata uang, belum dipotong biaya dan sebagian pajak. “Kalau jelek” dan “Kalau bagus” itu batas 10% hasil terendah dan tertinggi.">Average returns and ups and downs are our own round assumptions, the same for every currency, before fees and some taxes. “If it goes badly” and “If it goes well” mark the lowest and highest 10% of results.</p></details>
 <details><summary data-id="Ubah angkanya">Change the numbers</summary>
@@ -198,11 +200,13 @@ nav{background:light-dark(#0a2a66,#071d47)}nav a[aria-current]{background:#ffcf3
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;animation:fade .5s}@keyframes fade{from{opacity:0}}.d3 #rock{display:none}.d3 .cols{position:absolute;inset:auto 0 0;opacity:0;pointer-events:none;height:1px;overflow:hidden}.d3 #hi{bottom:auto;max-width:min(64%,300px)!important;border-radius:18px;pointer-events:none;transition:opacity .2s}.d3 #hi::after{content:"";position:absolute;top:calc(100% - 1px);left:var(--tx,24px);margin-left:-9px;border:9px solid transparent;border-top:11px solid #fff;border-bottom:0}.d3+.gr{border-top-color:transparent;padding-top:2px}.stage{min-height:340px}
 .pick3{grid-template-columns:repeat(4,minmax(0,1fr))}.gr .small{max-width:36em}@media(max-width:620px){.pick3{grid-template-columns:repeat(2,minmax(0,1fr))}.pick3 button{min-height:52px}.gr .small{font-size:13px}}@media(max-width:620px){#sb{font-size:16px;margin-top:7px}}@media(max-width:620px) and (max-height:740px){.stage{min-height:285px}#hh{font-size:27px}#sb{font-size:15px;margin-top:5px}.pick3 button{min-height:46px;padding-block:8px}}
 #sum{border-radius:16px;background:var(--soft);padding:16px 16px 6px;margin:12px 0}#sum>p{margin:0 0 12px}.sm{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr) auto minmax(0,1.15fr);gap:4px;align-items:center;text-align:center}.sm svg{display:block;width:48px;height:48px;margin:0 auto 4px}.sm b{display:block;line-height:1.2;font-size:clamp(14px,3.900vw,18px);letter-spacing:-.02em}.sm span{font-size:14px;line-height:1.25;display:block;margin-top:3px}.sm>div{align-self:start}.sm i{font-style:normal;font-weight:800;font-size:22px}.tl{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+#gj{margin:0 0 20px}#gd{border:2px solid var(--blue,#1552c0);border-radius:16px;padding:18px 16px 8px;margin:26px 0;scroll-margin-top:12px}#gd h3{margin:0 0 10px;font-size:23px;outline:0}#gd svg{width:38px;height:38px;flex:none}.gw{background:#ffcf3d;color:#10203f;border-radius:10px;padding:10px 12px;font-weight:600;margin:0 0 12px}.gn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px;margin-bottom:14px}.gn b{width:100%}.gn span{display:flex;gap:6px;align-items:center}#gd .gn svg{width:26px;height:26px}.gt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gt button{padding:8px 4px}.gt [aria-pressed=true]{background:#1552c0;border-color:#1552c0;color:#fff}#gd ol{list-style:none;margin:8px 0;padding:0}#gd li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid light-dark(#c9d8f2,#33456a);line-height:1.4}.gc{background:var(--soft);border-radius:10px;padding:12px}.gc b{display:block}#gd .row{margin:14px 0}
 #hc{border-radius:16px;background:var(--soft);padding:18px 18px 8px;margin:14px 0 26px}#hc h2{margin:0 0 2px;font-size:27px}#hc>p{margin:0 0 8px}#hc ul{list-style:none;margin:0;padding:0}#hc li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid light-dark(#c9d8f2,#33456a)}#hc li b{display:block}#hc li span{font-size:15px}#hc i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}#hc .ok i{background:#1d7a4d}#hc .mid i{background:#ffcf3d;color:#10203f}#hc .bad i{background:#c02237}#hc em{font-style:normal;font-weight:800;text-align:right}
 </style>
 <nav aria-label="Menu"><a href="#home" data-id="Awal">Home</a><a href="#plan" data-id="Rencana">Plan</a><a href="#try" data-id="Simulasi">Try it</a><a href="#report" data-id="Kena tipu?">Scam help</a></nav>
 <dialog id="cd" aria-labelledby="cdh"><div class="dh"><div class="row"><h2 id="cdh" data-id="Pilih mata uang">Choose currency</h2><button type="button" id="cx" data-id="Tutup">Close</button></div><input type="text" id="cs" autocomplete="off" data-l="1"><p class="small" style="margin:10px 0 0" data-id="Kalau ganti, angka yang udah diisi bakal dihapus. Nggak ada konversi kurs.">Changing this clears the amounts you’ve typed. Nothing is converted.</p></div><div id="cl"></div></dialog>
-<script src="nabu-b75d5fef.js"></script>
+<script src="nabu-4c11afd9.js"></script>
 <script src="scene-09a30ebb.js" defer></script>
+<script src="guide-f0643884.js" defer></script>
 </body>
 </html>
