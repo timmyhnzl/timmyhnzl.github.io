@@ -91,6 +91,7 @@ body[data-loc=id] .ox,body[data-loc=x] .oi{display:none!important}
 .rp{position:relative}.rp::before{content:attr(data-s);position:absolute;left:16px;top:17px;font-weight:600;font-size:20px}#quiz input[type=text]{min-height:64px;font-size:24px;font-weight:600}.rp input{padding-left:56px!important}
 .ch{display:grid;gap:10px;margin:14px 0}.ch.two{grid-template-columns:repeat(2,minmax(0,1fr))}.ch button{background:var(--field);color:var(--ink);border-color:var(--ink);min-height:58px;font-size:18px;line-height:1.25}.ch.one button{text-align:left}.ch button[aria-pressed=true]{background:#174a86;color:#fff;border-color:#174a86}
 #err{font-weight:600;min-height:1.6em;margin:8px 0 0}
+#quiz .qs{font-size:19px;line-height:1.45;font-weight:600;margin:-8px 0 14px}#fall svg{display:block;width:100%;max-width:400px;background:#f1f6ff;border-radius:14px}#art[hidden]+#prv{margin-top:14px}[data-p=g5] h2:lang(zh){word-break:keep-all}
 </style>
 <section class="band" id="quiz" data-view="quiz" hidden><div class="view" id="qf">
 <div class="pg"><button type="button" id="back" data-id="Kembali">Back</button><div class="trk" id="trk" role="progressbar" aria-valuemin="0"><i></i></div><button type="button" id="exit" data-id="Tutup">Close</button><button type="button" id="hm" class="hm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 4l8 7.500V20h-5.500v-5h-5v5H4z" fill="currentColor"/></svg><span data-id="Awal">Home</span></button></div>
@@ -104,8 +105,8 @@ body[data-loc=id] .ox,body[data-loc=x] .oi{display:none!important}
 <div data-p="g2"><h2 tabindex="-1" id="h-g2" data-id="Butuh berapa?">How much do you need?</h2><div class="rp"><input type="text" inputmode="numeric" id="target" autocomplete="off" aria-labelledby="h-g2"></div><div class="ch two" data-chips="target"></div></div>
 <div data-p="g3"><h2 tabindex="-1" id="h-g3" data-id="Berapa tahun lagi?">How many years until you need it?</h2><input type="text" inputmode="numeric" id="years" autocomplete="off" aria-labelledby="h-g3"><div class="ch two" data-chips="years"></div></div>
 <div data-p="g4"><h2 tabindex="-1" id="h-g4" data-id="Bisa nabung berapa per bulan?">How much can you save a month?</h2><div class="rp"><input type="text" inputmode="numeric" id="monthly" autocomplete="off" aria-labelledby="h-g4"></div><div class="ch two" data-chips="monthly"></div><p data-id="Ini angka dari rencanamu. Kalau diganti di sini, rencanamu ikut berubah.">This is the amount from your plan. If you change it here, your plan changes too.</p></div>
-<div data-p="g5"><h2 tabindex="-1" data-id="Duitmu Rp10 juta turun jadi Rp7 juta. Kamu…">Your Rp10 million drops to Rp7 million. What do you do?</h2><div class="ch one" data-pick="tol"></div></div>
-<div data-p="g6"><h2 tabindex="-1" data-id="Kalau sebagian hilang, hidup sehari-hari…">If you lost part of this money, how would it affect your daily life?</h2><div class="ch one" data-pick="cap"></div></div>
+<div data-p="g5"><h2 tabindex="-1"></h2><p class="qs"></p><div id="fall"></div><div class="ch one" data-pick="tol"></div><details><summary data-id="Kenapa ditanya?">Why ask?</summary><p data-id="Nggak ada jawaban yang salah. Ini bantu Nabu nunjukin pilihan yang bikin kamu nyaman.">There’s no wrong answer. It helps Nabu show choices you’d be comfortable with.</p></details></div>
+<div data-p="g6"><h2 tabindex="-1" data-id="Kalau sebagian duit yang kamu tabung buat tujuanmu hilang, gimana?">What if you lost part of the money you’re saving for your goal?</h2><p class="qs" data-id="Hidup sehari-harimu bakal keganggu nggak?">How would it affect your daily life?</p><div class="ch one" data-pick="cap"></div><details><summary data-id="Kenapa ditanya?">Why ask?</summary><p data-id="Kalau diinvestasiin, nilainya bisa turun. Kalau itu bikin hidupmu susah, Nabu nunjukin pilihan yang risikonya lebih kecil.">If you invest it, its value can drop. If that would make life hard, Nabu shows lower-risk choices.</p></details></div>
 <div data-p="scam"><h2 tabindex="-1" id="sq"></h2><div class="ch one" id="sa"></div></div>
 <p id="err" role="alert"></p>
 <button type="button" class="main big" id="next" data-id="Lanjut">Next</button>
@@ -240,10 +241,10 @@ nav{background:light-dark(#0a2a66,#071d47)}nav a[aria-current]{background:#ffcf3
 <dialog id="cd" aria-labelledby="cdh"><div class="dh"><div class="row"><h2 id="cdh" data-id="Pilih mata uang">Choose currency</h2><button type="button" id="cx" data-id="Tutup">Close</button></div><input type="text" id="cs" autocomplete="off" data-l="1"><p class="small" style="margin:10px 0 0" data-id="Kalau ganti, angka yang udah diisi bakal dihapus. Nggak ada konversi kurs.">Changing the currency clears the amounts you’ve typed. They aren’t converted.</p></div><div id="cl"></div></dialog>
 <dialog id="sd" aria-labelledby="sdh"><div class="dh"><div class="row"><h2 id="sdh"></h2><button type="button" id="sx" data-id="Tutup">Close</button></div></div><div id="sl"></div></dialog>
 <script src="zh-safe-186f08c5.js"></script>
-<script src="zh-values-2bf0a5e9.js"></script>
-<script src="zh-6cd0b5dd.js"></script>
-<script src="nabu-50d9fc64.js"></script>
-<script src="nabu-a0a6d4ef.js"></script>
+<script src="zh-values-ac6439d3.js"></script>
+<script src="zh-180d3c4f.js"></script>
+<script src="nabu-6eeba1ad.js"></script>
+<script src="nabu-93f1e079.js"></script>
 <script src="nabu-c9949242.js"></script>
 <script src="scene-08c7bf26.js" defer></script>
 <script src="guide-16b17e82.js" defer></script>
